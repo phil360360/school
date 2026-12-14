@@ -42,7 +42,8 @@ input.sl{width:auto;max-width:100%}
 input:disabled,select:disabled{opacity:1}
 
 /* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;background:radial-gradient(ellipse at 75% 40%,#3a0d20 0,#13070c 62%)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(12px,2vw,24px);justify-items:center;background:radial-gradient(ellipse at 50% 85%,#3a0d20 0,#13070c 62%)}
+.hero>div:first-child{max-width:760px;width:100%}
 .hero .sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(20px,2.4vw,26px);color:var(--mute);margin-bottom:1em}
 .meter{margin:22px 0 14px}
 .meter .bar{height:14px;border-radius:99px;background:#2b111b;border:1px solid var(--line);overflow:hidden}
@@ -50,10 +51,11 @@ input:disabled,select:disabled{opacity:1}
 .meter .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px}
 .big{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:clamp(34px,4vw,48px);line-height:1;color:#fff}
 .rank{font-family:"Cormorant Garamond",serif;font-size:24px;font-style:italic;color:var(--rose)}
-.rosebox svg{width:100%;height:auto;max-height:78vh;display:block}
+.rosebox{width:100%;max-width:270px;order:-1;margin-bottom:-8px}
+.rosebox svg{width:100%;height:auto;max-height:60vh;display:block}
 .btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .final{border:1px solid var(--rose);background:#2a0c18;border-radius:14px;padding:16px 18px;margin-top:16px}
-@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.rosebox{max-width:360px;margin:0 auto;order:-1}}
+@media(max-width:760px){.rosebox{max-width:210px}}
 
 /* nav */
 nav.qnav{position:sticky;top:0;z-index:5;background:#13070cf0;border-bottom:1px solid var(--line);padding:8px max(5vw,16px)}
@@ -116,32 +118,6 @@ details.ex ul,details.ex ol{padding-left:22px}
 .namebox{border:1px solid var(--rose);border-radius:14px;padding:14px 16px;background:#2a0c18;margin:0 0 .8em}
 .namebox label{display:block;font-weight:600;margin-bottom:8px;color:#fff}
 .namebox input{flex:1;min-width:160px}
-#roseOv{position:fixed;z-index:50;top:0;left:50%;width:min(300px,80vw);transform:translate(-50%,-120%);transition:transform .6s cubic-bezier(.2,1.25,.4,1);background:linear-gradient(#2c0c1a,#160810);border:1px solid var(--rose);border-top:0;border-radius:0 0 28px 28px;padding:4px 18px 16px;text-align:center;box-shadow:0 24px 60px #000c;cursor:pointer}
-#roseOv.show{transform:translate(-50%,0)}
-#roseOv::before{content:"";position:absolute;left:50%;top:-40px;width:2px;height:40px;background:var(--silver);opacity:.5}
-#roseOv svg{width:100%;max-width:210px;height:auto;display:block;margin:0 auto}
-.ovt{font-family:"Cormorant Garamond",serif;font-size:28px;font-weight:700;color:#fff;line-height:1.1}
-.ovt b{color:var(--rose)}
-.ovm{font-style:italic;color:var(--mute);font-size:15px;line-height:1.35;margin-top:4px}
-.lp{transition:opacity 1.3s ease}
-.lp.bloom{transform-box:fill-box;transform-origin:50% 100%;animation:bloom 1.3s ease}
-@keyframes bloom{0%{transform:scale(.8)}55%{transform:scale(1.12)}100%{transform:scale(1)}}
-.gl,.lc{transition:opacity 1.3s ease}
-#miniRose{position:fixed;z-index:40;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:6px;padding:4px 14px 4px 4px;border-radius:999px;background:#1c0912f0;border:1px solid var(--rose);color:#fff;font-weight:600;transition:opacity .3s,transform .3s;box-shadow:0 8px 24px #0009}
-#miniRose:hover{background:#2c0c1a}
-#miniRose .mr svg{width:50px;height:50px;display:block}
-#miniRose.off{opacity:0;transform:translateY(24px);pointer-events:none}
-#miniRose.pulse{animation:pulse .8s ease}
-@keyframes pulse{0%,100%{transform:scale(1)}40%{transform:scale(1.15)}}
-.fx-ok{animation:okpop .7s ease}
-@keyframes okpop{0%{transform:scale(1)}35%{transform:scale(1.1);box-shadow:0 0 0 7px #a6e3c655}100%{transform:scale(1);box-shadow:0 0 0 0 #a6e3c600}}
-.fx-bad{animation:shake .45s ease}
-@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
-.plus{position:fixed;z-index:60;font:700 30px "Cormorant Garamond",serif;color:#ff8aa5;pointer-events:none;animation:up 1.35s ease-out forwards}
-@keyframes up{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-70px);opacity:0}}
-.pet{position:fixed;z-index:60;width:12px;height:16px;border-radius:80% 0 80% 0;background:linear-gradient(135deg,#ff6d8f,#8d0f30);pointer-events:none;animation:fly 1.2s ease-out forwards}
-@keyframes fly{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx),calc(var(--dy) + 80px)) rotate(var(--r));opacity:0}}
-@media(max-width:600px){#roseOv svg{max-width:140px}#roseOv{width:min(250px,72vw)}.ovt{font-size:24px}#miniRose .mr svg{width:40px;height:40px}#miniRose{padding-right:10px}}
 .pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:24px}
 nav.qnav a.cur{outline:2px solid var(--silver);color:#fff}
 .letter{margin-top:16px;background:linear-gradient(135deg,#3a0f22,#22091a);border:1px solid var(--rose);border-radius:16px;padding:18px 22px;font-family:"Cormorant Garamond",serif;font-size:22px;font-style:italic;line-height:1.35;max-width:75ch}
@@ -167,6 +143,49 @@ input[type=range]{flex:1;min-width:180px;accent-color:var(--rose);padding:0;bord
 .train{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 footer{border-top:1px solid var(--line)}
 .confirm{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+/* rose overlay + mini rose */
+.ov{position:fixed;left:50%;top:12px;z-index:30;width:min(calc(100vw - 32px),470px);display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#3a0f22f7,#1c0912f7);border:1px solid var(--rose);border-radius:18px;padding:10px 46px 12px 10px;box-shadow:0 18px 50px #000b,0 0 44px #ec4a6e40;transform:translate(-50%,calc(-100% - 40px));transition:transform .6s cubic-bezier(.2,.9,.25,1.18);pointer-events:none;cursor:pointer}
+.ov.show{transform:translate(-50%,0);pointer-events:auto}
+.ov .ovrose{flex:none;width:112px}
+.ov svg{width:100%;height:auto;display:block}
+.ovpts{font-family:"Cormorant Garamond",serif;font-size:32px;font-weight:700;color:#fff;line-height:1}
+.ovrank{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--rose);font-size:21px;line-height:1.2;margin-top:2px}
+.ovmsg{font-size:15px;color:var(--ink);margin-top:4px;line-height:1.4}
+.ovbar{height:8px;border-radius:99px;background:#2b111b;border:1px solid var(--line);overflow:hidden;margin-top:8px}
+.ovbar>div{height:100%;background:linear-gradient(90deg,#8d1238,var(--rose));transition:width 1.2s ease .3s}
+.ovsub{font-size:13px;color:var(--mute);margin-top:4px}
+.ovx{position:absolute;top:6px;right:6px;width:40px;min-height:40px;padding:0;background:transparent;border-color:transparent;color:var(--mute);font-size:24px;line-height:1}
+.ovx:hover{background:transparent;color:#fff}
+.mini{position:fixed;right:16px;bottom:16px;z-index:20;display:flex;align-items:center;gap:8px;padding:4px 16px 4px 6px;border-radius:999px;background:#261019f0;border:1px solid var(--rose);box-shadow:0 8px 24px #000a;transition:opacity .3s,transform .3s;font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:700}
+.mini svg{width:42px;height:52px;display:block}
+.mini .mute{font-size:15px;font-weight:400;font-family:Spectral,serif}
+.mini.hide{opacity:0;transform:translateY(24px);pointer-events:none}
+.mini.bump{animation:bump .7s ease}
+@keyframes bump{0%,100%{transform:scale(1)}40%{transform:scale(1.18)}}
+.pr{transition:opacity 1.5s ease .15s;transform-origin:0 0}
+.pr.bloom{animation:bloom 1.6s ease .15s}
+@keyframes bloom{0%{transform:scale(1)}45%{transform:scale(1.2);filter:brightness(1.7)}100%{transform:scale(1)}}
+.glw{transition:r 1.5s ease,opacity 1.5s ease}
+
+/* feedback effects */
+.pop{position:fixed;z-index:40;pointer-events:none;font-family:"Cormorant Garamond",serif;font-weight:700;font-size:34px;color:#fff;text-shadow:0 0 18px #ec4a6e,0 0 4px #000;white-space:nowrap;animation:rise 1.4s ease-out forwards}
+.pop.soft{font-size:24px;color:var(--silver);text-shadow:0 0 12px #dcd5e6aa,0 0 4px #000}
+@keyframes rise{0%{opacity:0;transform:translate(-50%,10px) scale(.7)}18%{opacity:1;transform:translate(-50%,0) scale(1.12)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-64px) scale(1)}}
+.spark{position:fixed;z-index:39;pointer-events:none;width:12px;height:16px;border-radius:70% 0 70% 0;background:radial-gradient(circle at 30% 30%,#ff9db3,#c8204c);animation:fly 1s cubic-bezier(.15,.7,.3,1) forwards}
+.spark.g{background:radial-gradient(circle,#fff6d8,#e8c16a);width:7px;height:7px;border-radius:50%}
+@keyframes fly{0%{opacity:1;transform:translate(-50%,-50%) rotate(0) scale(1)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--rot)) scale(.4)}}
+.blk.win{animation:win 1.2s ease-out}
+@keyframes win{0%{box-shadow:0 0 0 0 #a6e3c600}25%{box-shadow:0 0 0 3px #a6e3c699,0 0 40px #ec4a6e66}100%{box-shadow:0 0 0 0 #a6e3c600}}
+.blk.shake{animation:shake .5s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}18%{transform:translateX(-8px) rotate(-.4deg)}36%{transform:translateX(7px) rotate(.3deg)}54%{transform:translateX(-5px)}72%{transform:translateX(3px)}}
+.ovpts small{font-size:.55em;font-weight:600;color:var(--mute)}
+@media(max-width:560px){.ovpts{font-size:26px}.ov .ovrose{width:84px}.ovrank{font-size:19px}}
+.fok{animation:fok .7s ease}
+@keyframes fok{0%{transform:scale(1)}35%{transform:scale(1.1);box-shadow:0 0 0 6px #a6e3c666}100%{transform:scale(1);box-shadow:0 0 0 0 #a6e3c600}}
+.fbad{animation:fbad .45s ease;box-shadow:0 0 0 3px #ff9d9d55}
+@keyframes fbad{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+.streak{display:inline-block;margin-left:8px;padding:1px 10px;border-radius:99px;background:#5a1430;border:1px solid var(--rose);font:600 13px Spectral,serif;color:#fff;vertical-align:4px}
 </style>
 </head>
 <body>
@@ -190,9 +209,6 @@ footer{border-top:1px solid var(--line)}
   </div>
   <div class="rosebox" id="rosebox" aria-label="Die schwarze Rose unter der Glasglocke"></div>
 </header>
-
-<div id="roseOv" role="status" aria-live="polite" title="Antippen zum Schließen"></div>
-<button type="button" id="miniRose" class="off" aria-label="Die Rose ansehen"><span class="mr"></span><span class="ml">0 / 50</span></button>
 
 <nav class="qnav" aria-label="Abschnitte"><div class="scroll" id="nav"></div></nav>
 
@@ -288,10 +304,13 @@ footer{border-top:1px solid var(--line)}
   </div>
 </section>
 
+<div class="ov" id="roseov" role="status" aria-live="polite"><div class="ovrose" id="ovrose"></div><div style="flex:1;min-width:0"><div class="ovpts" id="ovpts"></div><div class="ovrank" id="ovrank"></div><div class="ovmsg" id="ovmsg"></div><div class="ovbar"><div id="ovbar"></div></div><div class="ovsub" id="ovsub"></div></div><button type="button" class="ovx" id="ovx" aria-label="Schließen">×</button></div>
+<button type="button" class="mini hide" id="mini" aria-label="Rose ansehen"></button>
+
 <footer class="band">
   <div class="wrap btns" style="justify-content:space-between">
     <span class="mute small">Dein Fortschritt wird in diesem Browser gespeichert.</span>
-    <span class="btns"><button type="button" class="ghost" id="fxbtn">Rosen-Animation: an</button><span id="resetbox"><button type="button" class="ghost" id="reset">Von vorn beginnen</button></span></span>
+    <span class="btns"><button type="button" class="ghost" id="fxbtn">Animationen: an</button><span id="resetbox"><button type="button" class="ghost" id="reset">Von vorn beginnen</button></span></span>
   </div>
 </footer>
 
@@ -496,27 +515,27 @@ function itemHtml(it){
     const all=Object.keys(it.slots).every(id=>id in S.done);
     return `<div class="cloze">${it.tpl.replace(/\{(\w+)\}/g,(m,id)=>slotHtml(id))}</div>
     ${all?'':`<div class="btns" style="margin-top:8px"><button type="button" data-act="check" data-blk="${it.id}">Prüfen</button></div>`}
-    <div class="fb" id="fb-${it.id}" aria-live="polite">${fbHtml(it.id)}</div>`;
+    <div class="fb" aria-live="polite">${fbHtml(it.id)}</div>`;
   }
   if(it.k==='mc'){
     const d=it.id in S.done,bad=S.mcbad[it.id]||[];
-    return `<div class="mcq">${it.q}</div><div class="mc">${it.o.map((o,i)=>`<button type="button" data-act="mc" data-id="${it.id}" data-i="${i}" class="${d&&i===it.ok?'ok':bad.includes(i)?'bad':''}" ${d||bad.includes(i)?'disabled':''}>${o}</button>`).join('')}</div><div class="fb" id="fb-${it.id}" aria-live="polite">${fbHtml(it.id)}</div>`;
+    return `<div class="mcq">${it.q}</div><div class="mc">${it.o.map((o,i)=>`<button type="button" data-act="mc" data-id="${it.id}" data-i="${i}" class="${d&&i===it.ok?'ok':bad.includes(i)?'bad':''}" ${d||bad.includes(i)?'disabled':''}>${o}</button>`).join('')}</div><div class="fb">${fbHtml(it.id)}</div>`;
   }
   if(it.k==='self'){
     const d=it.id in S.done;
     return `<div class="mcq">${it.q}</div><textarea id="in-${it.id}" data-id="${it.id}" ${d?'disabled':''} aria-label="Deine Antwort">${esc(S.inp[it.id]??'')}</textarea>
     ${S.shown[it.id]?`<div class="model"><b>Musterlösung:</b><br>${it.model}</div>`:''}
-    ${d?`<div class="fb" id="fb-${it.id}"><div class="ok">✓ Selbst bewertet: ${fmt(S.done[it.id])} von ${fmt(it.xp)} Punkten</div></div>`:
+    ${d?`<div class="fb"><div class="ok">✓ Selbst bewertet: ${fmt(S.done[it.id])} von ${fmt(it.xp)} Punkten</div></div>`:
       S.shown[it.id]?`<div class="mcq">Wie gut passt deine Antwort?</div><div class="btns"><button type="button" data-act="self" data-id="${it.id}" data-f="1">Hatte ich alles</button><button type="button" class="ghost" data-act="self" data-id="${it.id}" data-f=".5">Teilweise</button><button type="button" class="ghost" data-act="self" data-id="${it.id}" data-f="0">Noch nicht</button></div>`:
       `<div class="btns" style="margin-top:8px"><button type="button" data-act="show" data-id="${it.id}">Mit Musterlösung vergleichen</button></div>`}`;
   }
   if(it.k==='pts'){
     const d=it.id in S.done;
-    return `<div id="tsbox"></div><div class="btns">${d?'':`<button type="button" data-act="pts">Punkte prüfen</button><button type="button" class="ghost" data-act="undo">Letztes Kreuz löschen</button>`}<span class="mute small" id="tsinfo"></span></div><div class="fb" id="fb-${it.id}" aria-live="polite">${fbHtml(it.id)}</div>`;
+    return `<div id="tsbox"></div><div class="btns">${d?'':`<button type="button" data-act="pts">Punkte prüfen</button><button type="button" class="ghost" data-act="undo">Letztes Kreuz löschen</button>`}<span class="mute small" id="tsinfo"></span></div><div class="fb">${fbHtml(it.id)}</div>`;
   }
   if(it.k==='line'){
     const d=it.id in S.done;
-    return `<div class="mcq" style="margin-top:16px">Ausgleichsgerade durch den Ursprung</div><div class="rangebox"><label for="in-slope" class="small mute">Steigung</label><input type="range" id="in-slope" min="0.3" max="1.2" step="0.01" value="${S.slope}" ${d?'disabled':''}>${d?'':`<button type="button" data-act="line">Gerade prüfen</button>`}</div><div class="fb" id="fb-${it.id}" aria-live="polite">${fbHtml(it.id)}</div>`;
+    return `<div class="mcq" style="margin-top:16px">Ausgleichsgerade durch den Ursprung</div><div class="rangebox"><label for="in-slope" class="small mute">Steigung</label><input type="range" id="in-slope" min="0.3" max="1.2" step="0.01" value="${S.slope}" ${d?'disabled':''}>${d?'':`<button type="button" data-act="line">Gerade prüfen</button>`}</div><div class="fb">${fbHtml(it.id)}</div>`;
   }
   return '';
 }
@@ -543,8 +562,8 @@ function renderTop(){
   $('#xpnum').textContent=fmt(x);
   $('#xpbar').style.width=Math.min(100,x/50*100)+'%';
   $('#rank').textContent=x>=50?'Der Fluch ist gebrochen':x>=40?'Die Rose blüht':x>=25?'Die Rose erwacht':x>0?'Die Rose regt sich':'Die Rose schläft';
-  $('#rosebox').innerHTML=rose(x);
-  const mr=$('#miniRose');if(mr){mr.querySelector('.mr').innerHTML=roseHead(x,'m');mr.querySelector('.ml').textContent=fmt(x)+' / 50'}
+  $('#rosebox').innerHTML=rose(x,'h');
+  $('#mini').innerHTML=rose(x,'m')+`<span>${fmt(x)}<span class="mute"> / 50</span></span>`;
   const all=QS.every(qDone);
   $('#final').innerHTML=(all?`<div class="final"><b>Epilog.</b> In der letzten Nacht blüht die Rose ganz auf. Als die Sonne aufgeht, tritt Lucian ins Licht, zum ersten Mal seit hundert Jahren, und es verbrennt ihn nicht. „So also sieht sie aus“, sagt er. Aber er schaut nicht in die Sonne. Er schaut dich an. „@@N“, sagt er nur. Dann küsst er dich, diesmal ohne Eile, mitten im Licht.<br><span class="mute">Du hast ${fmt(x)} von 50 Punkten. ${x>=50?'Volle Punktzahl.':'Für alle 50: Unten zurücksetzen und noch einmal ohne Lösungen versuchen.'}</span></div>`:'').replace(/@@N/g,esc(NAME()));
   $('#nav').innerHTML=`<a href="#prolog">Prolog</a><a href="#grimoire">Grimoire</a>`+QS.map(q=>`<a href="#q${q.n}" class="${qDone(q)?'done':''} ${!S.all&&q.n===S.cur?'cur':''}" title="${q.t}">${ROM[q.n]} · ${q.t}</a>`).join('')+`<a href="#training">Werkstatt</a>`;
@@ -552,48 +571,40 @@ function renderTop(){
 function render(){renderQuests();renderTop();const c=document.querySelector('nav.qnav a.cur'),n=$('#nav');if(c)n.scrollLeft=c.offsetLeft-n.clientWidth/2+c.offsetWidth/2}
 
 /* ---------- rose ---------- */
-const PETAL='M0 0 C-40 -12 -56 -70 -16 -96 Q0 -104 16 -96 C56 -70 40 -12 0 0Z';
-const PP=[0,1,2,3,4].map(i=>({r:i*72,s:1})).concat([0,1,2,3,4].map(i=>({r:36+i*72,s:.7})));
-const ORD=[5,0,7,2,9,4,6,1,8,3];
-const litOp=(x,o)=>Math.max(0,Math.min(1,x/5-o));
-const rdefs=p=>`<radialGradient id="${p}pet" cx=".5" cy=".9" r="1"><stop offset="0" stop-color="#5c0a22"/><stop offset=".6" stop-color="#c8204c"/><stop offset="1" stop-color="#ff6d8f"/></radialGradient>
-   <radialGradient id="${p}dead" cx=".5" cy=".9" r="1"><stop offset="0" stop-color="#1c1216"/><stop offset="1" stop-color="#3d2b33"/></radialGradient>
-   <radialGradient id="${p}glow"><stop offset="0" stop-color="#ec4a6e" stop-opacity=".55"/><stop offset="1" stop-color="#ec4a6e" stop-opacity="0"/></radialGradient>`;
-const BUD='M-12 2 C-12 -14 10 -16 12 -2 C13 8 0 12 -4 4 C-7 -2 2 -6 4 -1';
-const STEM=`<path d="M200 420 C196 370 210 320 200 250" stroke="#2c4434" stroke-width="7" fill="none" stroke-linecap="round"/>
-  <path d="M202 352 C226 334 252 336 262 346 C244 362 220 364 202 352Z" fill="#35553f"/><path d="M202 352 C226 344 246 344 262 346" stroke="#1f3327" stroke-width="2" fill="none"/>
-  <path d="M199 314 C176 296 150 298 140 308 C158 324 182 326 199 314Z" fill="#2f4c38"/>
-  <path d="M203 380 l9 -6 -2 9Z M198 290 l-9 -5 2 9Z" fill="#2c4434"/>`;
-function headG(x,p){
-  return `<circle class="gl" cx="200" cy="215" r="150" fill="url(#${p}glow)" style="opacity:${.15+.85*Math.min(1,x/50)}"/>${STEM}
-  <g transform="translate(200 218)">
-   ${PP.map((q,i)=>{const o=ORD.indexOf(i);return `<g transform="rotate(${q.r}) scale(${q.s})"><path d="${PETAL}" fill="url(#${p}dead)" stroke="#56404a" stroke-width="1.2"/><path class="lp" data-o="${o}" d="${PETAL}" fill="url(#${p}pet)" stroke="#ff8aa5" stroke-width="1.2" style="opacity:${litOp(x,o)}"/></g>`}).join('')}
-   <circle r="22" fill="#2a1a20"/><path d="${BUD}" stroke="#56404a" stroke-width="2.4" fill="none"/>
-   <g class="lc" style="opacity:${x>=50?1:0}"><circle r="22" fill="#a8173f"/><path d="${BUD}" stroke="#ff8aa5" stroke-width="2.4" fill="none"/></g>
-  </g>`;
-}
-function roseHead(x,p){return `<svg viewBox="62 62 276 300" aria-hidden="true"><defs>${rdefs(p)}</defs>${headG(x,p)}</svg>`}
-function setRose(root,x){
-  root.querySelectorAll('.lp').forEach(e=>{const n=litOp(x,Number(e.dataset.o)),o=parseFloat(e.style.opacity)||0;if(n>o+.01){e.classList.remove('bloom');void e.getBBox;e.classList.add('bloom')}e.style.opacity=n});
-  root.querySelectorAll('.lc').forEach(e=>e.style.opacity=x>=50?1:0);
-  root.querySelectorAll('.gl').forEach(e=>e.style.opacity=.15+.85*Math.min(1,x/50));
-}
-function rose(x){
-  const lit=Math.floor(x/5+1e-9);
+function rose(x,p){
+  p=p||'h';const f=Math.min(1,x/50),lit=Math.min(10,Math.floor(x/5+1e-9));
+  const petal='M0 0 C-40 -12 -56 -70 -16 -96 Q0 -104 16 -96 C56 -70 40 -12 0 0Z';
+  const P=[];
+  for(let i=0;i<5;i++)P.push({r:i*72,s:1});
+  for(let i=0;i<5;i++)P.push({r:36+i*72,s:.7});
+  const order=[0,5,2,7,4,9,1,6,3,8];
+  const opOf=i=>Math.max(0,Math.min(1,x/5-order.indexOf(i)));
   const stars=[[40,50],[90,110],[330,60],[370,140],[300,30],[60,190],[355,250],[24,300],[140,40],[250,80]];
   return `<svg viewBox="0 0 400 500" role="img" aria-label="Schwarze Rose unter einer Glasglocke, ${lit} von 10 Blüten erblüht">
-  <defs>${rdefs('h')}
-   <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".25" stop-color="#fff" stop-opacity=".04"/><stop offset=".8" stop-color="#fff" stop-opacity=".02"/><stop offset="1" stop-color="#fff" stop-opacity=".16"/></linearGradient>
-   <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1a26"/><stop offset="1" stop-color="#14070c"/></linearGradient>
+  <defs>
+   <radialGradient id="${p}pet" cx=".5" cy=".9" r="1"><stop offset="0" stop-color="#5c0a22"/><stop offset=".6" stop-color="#c8204c"/><stop offset="1" stop-color="#ff6d8f"/></radialGradient>
+   <radialGradient id="${p}dead" cx=".5" cy=".9" r="1"><stop offset="0" stop-color="#1c1216"/><stop offset="1" stop-color="#3d2b33"/></radialGradient>
+   <radialGradient id="${p}glow"><stop offset="0" stop-color="#ec4a6e" stop-opacity=".55"/><stop offset="1" stop-color="#ec4a6e" stop-opacity="0"/></radialGradient>
+   <linearGradient id="${p}glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".25" stop-color="#fff" stop-opacity=".04"/><stop offset=".8" stop-color="#fff" stop-opacity=".02"/><stop offset="1" stop-color="#fff" stop-opacity=".16"/></linearGradient>
+   <linearGradient id="${p}wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1a26"/><stop offset="1" stop-color="#14070c"/></linearGradient>
   </defs>
   <circle cx="318" cy="92" r="40" fill="#efe6f0" opacity=".9"/><circle cx="302" cy="82" r="40" fill="#1c0912" opacity=".85"/>
-  ${stars.map(([a,b],i)=>`<circle cx="${a}" cy="${b}" r="${i%3?1.3:2}" fill="#f5e9ec" opacity=".7"/>`).join('')}
-  ${(x<50?[[150,400,'-20'],[262,408,'35']]:[]).map(([a,b,r],i)=>i<10-lit?`<path d="${PETAL}" transform="translate(${a} ${b}) rotate(${r}) scale(.32)" fill="url(#hdead)"/>`:'').join('')}
-  ${headG(x,'h')}
-  <ellipse cx="200" cy="452" rx="128" ry="22" fill="url(#wood)"/>
+  ${stars.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%3?1.3:2}" fill="#f5e9ec" opacity=".7"/>`).join('')}
+  <circle cx="200" cy="215" r="${90+80*f}" fill="url(#${p}glow)" class="glw" opacity="${.15+f*.85}"/>
+  <path d="M200 420 C196 370 210 320 200 250" stroke="#2c4434" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M202 352 C226 334 252 336 262 346 C244 362 220 364 202 352Z" fill="#35553f"/><path d="M202 352 C226 344 246 344 262 346" stroke="#1f3327" stroke-width="2" fill="none"/>
+  <path d="M199 314 C176 296 150 298 140 308 C158 324 182 326 199 314Z" fill="#2f4c38"/>
+  <path d="M203 380 l9 -6 -2 9Z M198 290 l-9 -5 2 9Z" fill="#2c4434"/>
+  ${(f<1?[[150,400,'-20'],[262,408,'35']]:[]).map(([x,y,r],i)=>i<10-lit?`<path d="${petal}" transform="translate(${x} ${y}) rotate(${r}) scale(.32)" fill="url(#${p}dead)"/>`:'').join('')}
+  <g transform="translate(200 218)">
+   ${P.map((q,i)=>`<g transform="rotate(${q.r}) scale(${q.s})"><path d="${petal}" fill="url(#${p}dead)" stroke="#56404a" stroke-width="1.2"/><path class="pr" data-k="${order.indexOf(i)}" d="${petal}" fill="url(#${p}pet)" stroke="#ff8aa5" stroke-width="1.2" style="opacity:${opOf(i)}"/></g>`).join('')}
+   <circle class="core" r="22" fill="${lit>=10?'#a8173f':'#2a1a20'}" style="transition:fill 1s"/>
+   <path class="corel" d="M-12 2 C-12 -14 10 -16 12 -2 C13 8 0 12 -4 4 C-7 -2 2 -6 4 -1" stroke="${lit>=10?'#ff8aa5':'#56404a'}" stroke-width="2.4" fill="none"/>
+  </g>
+  <ellipse cx="200" cy="452" rx="128" ry="22" fill="url(#${p}wood)"/>
   <rect x="72" y="430" width="256" height="22" fill="#26101a"/>
   <ellipse cx="200" cy="430" rx="128" ry="18" fill="#3a1a26"/>
-  <path d="M86 430 L86 200 C86 100 314 100 314 200 L314 430" fill="url(#glass)" stroke="#dcd5e6" stroke-opacity=".45" stroke-width="2"/>
+  <path d="M86 430 L86 200 C86 100 314 100 314 200 L314 430" fill="url(#${p}glass)" stroke="#dcd5e6" stroke-opacity=".45" stroke-width="2"/>
   <ellipse cx="200" cy="430" rx="114" ry="14" fill="none" stroke="#dcd5e6" stroke-opacity=".35" stroke-width="2"/>
   <path d="M104 250 C104 190 124 152 158 136" stroke="#fff" stroke-opacity=".35" stroke-width="5" fill="none" stroke-linecap="round"/>
   <circle cx="200" cy="112" r="9" fill="#dcd5e6" opacity=".6"/>
@@ -675,10 +686,10 @@ function checkBlk(key){
     if(id in S.done)continue;
     const [ok,msg]=evalSlot(id);const s=SL[id];
     if(ok){const full=s.k==='sel'&&(S.tries[id]||0)>0?s.xp/2:s.xp;S.done[id]=award(id,full);delete S.bad[id]}
-    else{allOk=false;S.bad[id]=true;lastBad.push('#in-'+id);S.tries[id]=(S.tries[id]||0)+1;if(msg&&!out.some(o=>o[1]===msg))out.push([0,msg])}
+    else{allOk=false;S.bad[id]=true;S.tries[id]=(S.tries[id]||0)+1;if(msg&&!out.some(o=>o[1]===msg))out.push([0,msg])}
   }
-  if(allOk){const q=QS.find(q=>q.n===QOF[Object.keys(it.slots)[0]]);out.unshift([1,S.rev[q.n]?'Richtig! (Die Lösung war schon offen, darum keine Punkte.)':'Richtig! '+pick(OKL)])}
-  else out.unshift([0,pick(BADL)+' Die rot umrandeten Felder stimmen noch nicht.']);
+  if(allOk){const q=QS.find(q=>q.n===QOF[Object.keys(it.slots)[0]]);out.unshift([1,S.rev[q.n]?'Richtig! (Die Lösung war schon offen, darum keine Punkte.)':cheer()])}
+  else out.unshift([0,encourage()+' Die rot umrandeten Felder stimmen noch nicht.']);
   S.fb[key]=out;
 }
 function checkPts(){
@@ -686,56 +697,82 @@ function checkPts(){
   for(const [t,s] of DATA){const i=S.pts.findIndex(([a,b],j)=>!used.has(j)&&Math.abs(a-t)<=.2&&Math.abs(b-s)<=.2);if(i>=0){hit++;used.add(i)}}
   const extra=S.pts.filter(([a,b],j)=>!used.has(j)&&!(a<.2&&b<.2)).length;
   if(hit===6&&extra===0){S.done.q7pts=award('q7pts',2);S.fb.q7pts=[[1,'Alle sechs Punkte sitzen. Jetzt die Gerade!']];S.lineTouched=true}
-  else{S.tries.q7pts=(S.tries.q7pts||0)+1;lastBad.push('#tsbox');S.fb.q7pts=[[0,`${hit} von 6 Punkten sitzen richtig.${extra?` ${extra} Kreuz${extra>1?'e passen':' passt'} zu keinem Messwert.`:''} Tipp: Die Werte stehen in der Tabelle bei a).`]]}
+  else{S.tries.q7pts=(S.tries.q7pts||0)+1;S.fb.q7pts=[[0,`${encourage()} ${hit} von 6 Punkten sitzen richtig.${extra?` ${extra} Kreuz${extra>1?'e passen':' passt'} zu keinem Messwert.`:''} Tipp: Die Werte stehen in der Tabelle bei a).`]]}
 }
 function checkLine(){
   const v=S.slope;
   if(v>=.72&&v<=.78){S.done.q7line=award('q7line',1.5);S.fb.q7line=[[1,`Perfekt: Die Gerade hat die Steigung ${fmt(v)} m/s. Das ist die Geschwindigkeit der Gondel!`]]}
-  else{lastBad.push('#in-slope');S.fb.q7line=[[0,`Steigung ${fmt(v)}: Die Gerade läuft ${v<.72?'unter':'über'} den meisten Punkten. Dreh weiter.`]]}
+  else S.fb.q7line=[[0,`Steigung ${fmt(v)}: Die Gerade läuft ${v<.72?'unter':'über'} den meisten Punkten. Dreh weiter.`]];
 }
 
-/* ---------- effects ---------- */
-let FXON=true;try{FXON=localStorage.getItem('nachtrose-fx')!=='0'}catch(e){}
-const RM=matchMedia('(prefers-reduced-motion: reduce)');
-let lastBad=[],streak=0,ovT1,ovT2;
+/* ---------- feedback & rose overlay ---------- */
+const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const OKL=['Lucian hebt eine Augenbraue. Beeindruckt.','Genau so.','Die Rose erzittert unter ihrer Glocke.','Irgendwo im Schloss schlägt ein Herz schneller.','Der Rabe krächzt zufrieden.','Morwen würde nicken.','Messerscharf.','Lucian lächelt. Fast.','Die Kerzen flackern heller.'];
-const BADL=['Fast. Atme durch und schau noch einmal hin.','Kein Fluch hängt an einem einzigen Fehler.','Lucian hat hundert Jahre gebraucht. Du schaffst das schneller.','Die Kerze flackert nur, sie geht nicht aus.','Vielleicht hilft das Flüstern der Bibliothek.','Noch nicht. Aber du bist näher dran, als du denkst.'];
-const ROSEL=['Ein Blütenblatt färbt sich rot.','Die Rose atmet.','Unter der Glocke wird es wärmer.','Lucian spürt es. Er weiß nur nicht, warum.','Der Fluch wird schwächer.'];
-function withFx(fn,anchor){
-  const before=xp(),doneB=new Set(Object.keys(S.done)),qB=QS.map(qDone);lastBad=[];
-  fn();save();render();
-  const newly=Object.keys(S.done).filter(k=>!doneB.has(k)),bad=lastBad.slice(),gain=xp()-before;
-  for(const id of newly){const el=document.getElementById('in-'+id)||document.querySelector(`[data-act=mc][data-id="${id}"].ok`)||document.getElementById('fb-'+id);if(el)fx(el,'fx-ok');const ex=document.getElementById('in-'+id+'e');if(ex)fx(ex,'fx-ok')}
-  for(const sel of bad){const el=document.querySelector(sel);if(el)fx(el,'fx-bad')}
-  if(bad.length)streak=0;else if(newly.length)streak++;
-  const anc=document.getElementById('fb-'+anchor);
-  if(gain>0){
-    if(anc){floatAt(anc,'+'+fmt(gain));burst(anc)}
-    const qn=QS.findIndex((q,i)=>!qB[i]&&qDone(q));
-    const msg=qn>=0?`Kapitel ${ROM[qn+1]} gelöst. Unten wartet, wie die Nacht weitergeht.`:streak>=3?`${streak} richtig in Folge! Lucian kann den Blick nicht von dir lassen.`:pick(ROSEL);
-    showRose(before,xp(),msg);
-    const mr=$('#miniRose');if(mr)fx(mr,'pulse');
-  }
+function cheer(){return pick(['Richtig! Die Kerzen flackern zustimmend.','Richtig! Irgendwo im Schloss schlägt eine Uhr, zum ersten Mal seit Jahren.','Richtig! Lucian sagt nichts, aber er lächelt fast.','Richtig! Das Grimoire raschelt anerkennend.','Richtig! Ein Blütenblatt färbt sich ein wenig röter.',`Richtig! Gut gemacht, ${esc(NAME())}.`,'Richtig! Morwen nickt dir aus der Werkstatt zu.','Richtig! Die Rose dreht sich ein kleines Stück zu dir.'])}
+function encourage(){return pick(['Noch nicht, aber kein Grund zur Sorge.','Fast! Atme kurz durch und schau noch einmal hin.','Die Rose wartet geduldig.','Nicht schlimm, auch Messmagierinnen brauchen zwei Anläufe.','Hmm, nicht ganz. Das Flüstern der Bibliothek hilft, wenn du magst.','Kein Problem, Fehler sind nur Messungen, die man wiederholt.'])}
+const doneQs=()=>new Set(QS.filter(qDone).map(q=>q.n));
+const snapState=()=>({x:xp(),qs:doneQs(),d:new Set(Object.keys(S.done))});
+const blkOf=k=>{const e=document.querySelector(`[data-blk="${k}"]`)||document.querySelector(`[data-id="${k}"]`)||(k==='q7pts'&&$('#tsbox'))||(k==='q7line'&&$('#in-slope'));return e?e.closest('.blk'):null};
+function anchor(el){const f=el.querySelector('.fb');const r=(f&&f.getBoundingClientRect().height?f:el).getBoundingClientRect();return {x:Math.min(innerWidth-60,Math.max(60,r.left+Math.min(r.width,320)/2)),y:Math.max(40,Math.min(innerHeight-40,r.top+10))}}
+function spawn(cls,x,y,txt){const d=document.createElement('div');d.className=cls;d.style.left=x+'px';d.style.top=y+'px';if(txt)d.textContent=txt;document.body.appendChild(d);setTimeout(()=>d.remove(),1600);return d}
+function burst(el,txt,big){
+  if(!el||!FXON)return;el.classList.remove('win','shake');void el.offsetWidth;el.classList.add('win');
+  if(RM())return;const {x,y}=anchor(el);
+  spawn('pop',x,y,txt);
+  if(!big)return;
+  for(let i=0;i<16;i++){const a=Math.random()*Math.PI*2,r=60+Math.random()*90,d=spawn('spark'+(i%3?'':' g'),x,y+14);d.style.setProperty('--dx',Math.cos(a)*r+'px');d.style.setProperty('--dy',Math.sin(a)*r-30+'px');d.style.setProperty('--rot',(Math.random()*540-270)+'deg');d.style.animationDelay=Math.random()*.12+'s'}
 }
-function fx(el,c){el.classList.remove(c);void el.offsetWidth;el.classList.add(c);setTimeout(()=>el.classList.remove(c),900)}
-function floatAt(el,t){const r=el.getBoundingClientRect(),d=document.createElement('div');d.className='plus';d.textContent=t;d.style.left=(r.left+14)+'px';d.style.top=(r.top-6)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1400)}
-function burst(el){if(RM.matches)return;const r=el.getBoundingClientRect();for(let i=0;i<12;i++){const d=document.createElement('i'),a=Math.random()*Math.PI*2,k=40+Math.random()*70;d.className='pet';d.style.left=(r.left+40)+'px';d.style.top=(r.top+6)+'px';d.style.setProperty('--dx',Math.cos(a)*k+'px');d.style.setProperty('--dy',(Math.sin(a)*k-40)+'px');d.style.setProperty('--r',Math.round(Math.random()*540-270)+'deg');document.body.appendChild(d);setTimeout(()=>d.remove(),1300)}}
-function showRose(from,to,msg){
+function softPop(el,txt){if(!el||!FXON||RM())return;const {x,y}=anchor(el);spawn('pop soft',x,y,txt)}
+function shake(el){if(!el||!FXON)return;el.classList.remove('win','shake');void el.offsetWidth;el.classList.add('shake')}
+function fx(key,snap,mode){
+  const x=xp(),gain=Math.round((x-snap.x)*100)/100,f=S.fb[key];
+  const ok=mode==='self'?gain>0:!!(f&&f[0]&&f[0][0]===1);
+  if(mode==='self'&&!ok)return;
+  const el=blkOf(key);
+  if(ok)S.streak=(S.streak||0)+1;else if(gain<=0)S.streak=0;
+  save();
+  for(const id of Object.keys(S.done))if(!snap.d.has(id)){const e=document.getElementById('in-'+id)||document.querySelector(`[data-act=mc][data-id="${id}"].ok`);if(e)mark(e,'fok');const ex=document.getElementById('in-'+id+'e');if(ex)mark(ex,'fok')}
+  const it=IT[key];if(it&&it.slots)for(const id of Object.keys(it.slots))if(S.bad[id]&&!(id in S.done)){const e=document.getElementById('in-'+id);if(e)mark(e,'fbad');const ex=document.getElementById('in-'+id+'e');if(ex)mark(ex,'fbad')}
   if(!FXON)return;
-  const ov=$('#roseOv');
-  ov.innerHTML=`<div class="ovr">${roseHead(from,'o')}</div><div class="ovt">${to>from?`<b>+${fmt(to-from)}</b> · `:''}${fmt(to)} von 50</div><div class="ovm">${esc(msg)}</div>`;
-  void ov.offsetWidth;ov.classList.add('show');
-  clearTimeout(ovT1);clearTimeout(ovT2);
-  ovT1=setTimeout(()=>setRose(ov,to),RM.matches?0:600);
-  ovT2=setTimeout(()=>ov.classList.remove('show'),to>from?3400:4500);
+  if(ok)burst(el,gain>0?`+${fmt(gain)}`:'✓',true);
+  else if(gain>0)burst(el,`+${fmt(gain)}`,false);
+  else{shake(el);softPop(el,pick(['Fast!','Nochmal!','Gleich hast du’s!']))}
+  if(gain>0){const nowQ=doneQs(),newQ=[...nowQ].find(n=>!snap.qs.has(n));setTimeout(()=>showOv(snap.x,x,{gain,quest:newQ}),RM()?0:550)}
 }
-$('#roseOv').addEventListener('click',()=>$('#roseOv').classList.remove('show'));
-$('#miniRose').addEventListener('click',()=>{const was=FXON;FXON=true;const x=xp();showRose(x,x,x>=50?'Die Rose blüht. Der Fluch ist gebrochen.':`Noch ${fmt(50-x)} Punkte bis der Fluch bricht.`);FXON=was});
-new IntersectionObserver(([e])=>$('#miniRose').classList.toggle('off',e.isIntersecting)).observe($('#rosebox'));
-function fxLabel(){$('#fxbtn').textContent='Rosen-Animation: '+(FXON?'an':'aus')}
-$('#fxbtn').addEventListener('click',()=>{FXON=!FXON;try{localStorage.setItem('nachtrose-fx',FXON?'1':'0')}catch(e){}fxLabel()});
+let FXON=true;try{FXON=localStorage.getItem('nachtrose-fx')!=='0'}catch(e){}
+function mark(e,c){e.classList.remove(c);void e.offsetWidth;e.classList.add(c);setTimeout(()=>e.classList.remove(c),900)}
+let ovT=0;
+function showOv(from,to,o){
+  o=o||{};const ov=$('#roseov'),lit=Math.min(10,Math.floor(to/5+1e-9)),litB=Math.min(10,Math.floor(from/5+1e-9));
+  const wasOpen=ov.classList.contains('show');
+  $('#ovrose').innerHTML=rose(wasOpen?from:from,'o');
+  $('#ovpts').innerHTML=o.gain?`+${fmt(o.gain)} ${o.gain===1?'Punkt':'Punkte'}${(S.streak||0)>=3?`<span class="streak">${S.streak}er-Serie</span>`:''}`:`${fmt(to)} <small>von 50 Punkten</small>`;
+  const rank=to>=50?'Der Fluch ist gebrochen':to>=40?'Die Rose blüht':to>=25?'Die Rose erwacht':to>0?'Die Rose regt sich':'Die Rose schläft';
+  $('#ovrank').textContent=rank;
+  const rest=Math.round((5-(to%5))*100)/100;
+  $('#ovmsg').innerHTML=o.quest?`<b>Kapitel ${ROM[o.quest]} gelöst!</b> Unter dem Kapitel wartet, wie die Nacht endet.`:lit>litB?`Ein neues Blütenblatt ist erblüht. ${lit} von 10.`:to>=50?'Alle zehn Blütenblätter leuchten.':o.gain?`Noch ${fmt(rest)} Punkte bis zum nächsten Blütenblatt.`:`${lit} von 10 Blütenblättern sind erblüht.`;
+  $('#ovsub').textContent=o.gain?`Insgesamt ${fmt(to)} von 50 Punkten`:'';
+  const bar=$('#ovbar');bar.style.transition='none';bar.style.width=Math.min(100,from/50*100)+'%';void bar.offsetWidth;bar.style.transition='';
+  ov.classList.add('show');
+  setTimeout(()=>{
+    bar.style.width=Math.min(100,to/50*100)+'%';
+    const box=$('#ovrose');
+    box.querySelectorAll('.pr').forEach(pth=>{const k=Number(pth.dataset.k),a=Math.max(0,Math.min(1,from/5-k)),b=Math.max(0,Math.min(1,to/5-k));if(b>=1&&a<1&&!RM())pth.classList.add('bloom');pth.style.opacity=b});
+    const g=box.querySelector('.glw');if(g){g.setAttribute('r',90+80*Math.min(1,to/50));g.setAttribute('opacity',.15+Math.min(1,to/50)*.85)}
+    if(to>=50){const c=box.querySelector('.core');if(c)c.setAttribute('fill','#a8173f');const l=box.querySelector('.corel');if(l)l.setAttribute('stroke','#ff8aa5')}
+    const m=$('#mini');m.classList.remove('bump');void m.offsetWidth;m.classList.add('bump');
+  },wasOpen||RM()?50:480);
+  clearTimeout(ovT);
+  if(!o.stay)ovT=setTimeout(hideOv,o.quest||lit>litB?5200:3400);
+}
+function hideOv(){clearTimeout(ovT);$('#roseov').classList.remove('show')}
+$('#roseov').addEventListener('click',hideOv);
+addEventListener('keydown',e=>{if(e.key==='Escape')hideOv()});
+$('#mini').addEventListener('click',()=>{const x=xp();showOv(x,x,{stay:true})});
+function fxLabel(){$('#fxbtn').textContent='Animationen: '+(FXON?'an':'aus')}
+$('#fxbtn').addEventListener('click',()=>{FXON=!FXON;try{localStorage.setItem('nachtrose-fx',FXON?'1':'0')}catch(e){}fxLabel();if(!FXON)hideOv()});
 fxLabel();
+new IntersectionObserver(es=>{for(const en of es)$('#mini').classList.toggle('hide',en.isIntersecting)},{threshold:.15}).observe($('#rosebox'));
 
 /* ---------- events ---------- */
 const Q=$('#quests');
@@ -754,18 +791,22 @@ Q.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b)return;
   const a=b.dataset.act,id=b.dataset.id;
   if(a==='check')return act('check',b.dataset.blk);
-  withFx(()=>{
+  const snap=snapState();
   if(a==='mc'){
     const it=IT[id],i=Number(b.dataset.i);if(id in S.done)return;
-    if(i===it.ok){S.done[id]=award(id,(S.tries[id]||0)>0?it.xp/2:it.xp);S.fb[id]=[[1,S.rev[QOF[id]]?'Richtig! (Lösung war enthüllt.)':(S.tries[id]?'Richtig, im zweiten Anlauf: halbe Punkte.':'Richtig! '+pick(OKL))]]}
-    else{S.tries[id]=(S.tries[id]||0)+1;(S.mcbad[id]=S.mcbad[id]||[]).push(i);lastBad.push(`[data-act=mc][data-id="${id}"][data-i="${i}"]`);S.fb[id]=[[0,'Das stimmt nicht. '+pick(BADL)]]}
+    if(i===it.ok){S.done[id]=award(id,(S.tries[id]||0)>0?it.xp/2:it.xp);S.fb[id]=[[1,S.rev[QOF[id]]?'Richtig! (Lösung war enthüllt.)':(S.tries[id]?'Richtig, im zweiten Anlauf! Dafür gibt es halbe Punkte.':cheer())]]}
+    else{S.tries[id]=(S.tries[id]||0)+1;(S.mcbad[id]=S.mcbad[id]||[]).push(i);S.fb[id]=[[0,encourage()+' Versuch eine andere Antwort.']]}
   }
   if(a==='show')S.shown[id]=true;
   if(a==='self'){const it=IT[id];S.done[id]=award(id,it.xp*Number(b.dataset.f))}
   if(a==='pts')checkPts();
   if(a==='undo'){S.pts.pop()}
   if(a==='line')checkLine();
-  },id||(a==='pts'?'q7pts':a==='line'?'q7line':''));
+  save();render();
+  if(a==='mc')fx(id,snap);
+  else if(a==='pts')fx('q7pts',snap);
+  else if(a==='line')fx('q7line',snap);
+  else if(a==='self')fx(id,snap,'self');
 });
 Q.addEventListener('toggle',e=>{
   const d=e.target;if(!d.dataset||!d.dataset.k)return;
@@ -775,10 +816,12 @@ Q.addEventListener('toggle',e=>{
   save();
 },true);
 function act(kind,blk,focusId){
-  withFx(()=>checkBlk(blk),blk);
+  const snap=snapState();
+  checkBlk(blk);save();render();
   const f=focusId&&document.getElementById(focusId);
-  if(f&&!f.disabled)f.focus();
-  else{const nx=document.querySelector(`[data-blk="${blk}"]:not(:disabled)`);if(nx)nx.focus()}
+  if(f&&!f.disabled)f.focus({preventScroll:true});
+  else{const nx=document.querySelector(`[data-blk="${blk}"]:not(:disabled)`);if(nx)nx.focus({preventScroll:true})}
+  fx(blk,snap);
 }
 
 /* reset */
@@ -805,7 +848,8 @@ function chkTr(){
   const sol=TR.L.toFixed(TR.n===10?1:2).replace('.',',');
   $('#trin').className='sl '+(ok?'ok':'bad');
   $('#trcal').innerHTML=caliper(TR.L,TR.n,true);
-  $('#trfb').innerHTML=`<div class="${ok?'ok':'bad'}">${ok?'✓ Richtig!':'✗ Nicht ganz.'} ℓ = ${sol} mm. Der rot markierte Noniusstrich trifft genau.</div><div class="mute">Bisher richtig: ${TR.right} von ${TR.total}</div>`;
+  const tb=$('#trfb').closest('.blk');if(ok)burst(tb,'✓',true);else{shake(tb);softPop(tb,'Fast!')}
+  $('#trfb').innerHTML=`<div class="${ok?'ok':'bad'}">${ok?'✓ '+cheer():'✗ '+encourage()} ℓ = ${sol} mm. Der rot markierte Noniusstrich trifft genau.</div><div class="mute">Bisher richtig: ${TR.right} von ${TR.total}</div>`;
 }
 $('#trnew').addEventListener('click',newTr);
 $('#trn').addEventListener('change',newTr);
