@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Der Fluch von Nachtrose</title>
-<meta name="claude:search" content="Interaktive Physik-Übungsquest im Gothic- und Dark-Romance-Stil für die Mittelstufe: Messschieber ablesen, Parallaxenfehler, sinnvolle Ziffern, Einheiten umrechnen und Geschwindigkeit v = s/t. Man löst neun Quests mit Eingabefeldern, Auswahlfragen und einem t-s-Diagramm zum Anklicken und sammelt Rosenblätter, bis eine verfluchte schwarze Rose unter einer Glasglocke wieder blüht. Dazu ein Zauberbuch mit Merkregeln und ein Messschieber-Trainer mit Zufallsmessungen.">
+<meta name="claude:search" content="Interaktive Physik-Übung als Dark-Romance-Geschichte in neun Kapiteln für die Mittelstufe: Messschieber ablesen, Parallaxenfehler, sinnvolle Ziffern, Einheiten umrechnen und Geschwindigkeit v = s/t. Jedes Kapitel erklärt den Stoff in einer Szene, dann löst man die Aufgaben mit Eingabefeldern, Auswahlfragen und einem t-s-Diagramm zum Anklicken und sammelt Punkte, bis eine verfluchte schwarze Rose unter einer Glasglocke wieder blüht. Dazu ein Zauberbuch mit Merkregeln und ein Messschieber-Trainer mit Zufallsmessungen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -105,6 +105,16 @@ details{margin:10px 0;border:1px solid var(--line);border-radius:12px;background
 details>summary{cursor:pointer;padding:12px 16px;min-height:44px;font-weight:600;color:var(--silver)}
 details>div{padding:0 16px 14px}
 details.sol>summary{color:var(--mute);font-weight:400}
+details.ex{border-color:var(--rose);background:linear-gradient(135deg,#2e0d1c,#1a0a11);margin:0 0 18px}
+details.ex>summary{color:#fff;font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:700}
+details.ex>summary::after{content:" · zum Aufklappen";font:14px Spectral,serif;color:var(--mute)}
+details.ex[open]>summary::after{content:""}
+details.ex>div{max-width:75ch}
+details.ex ul,details.ex ol{padding-left:22px}
+.exs{font-style:italic;color:var(--mute);font-family:"Cormorant Garamond",serif;font-size:20px;line-height:1.4}
+.pause{margin-top:12px;color:var(--silver);border:1px dashed var(--silver);border-radius:12px;padding:10px 14px;max-width:75ch}
+.pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:24px}
+nav.qnav a.cur{outline:2px solid var(--silver);color:#fff}
 .letter{margin-top:16px;background:linear-gradient(135deg,#3a0f22,#22091a);border:1px solid var(--rose);border-radius:16px;padding:18px 22px;font-family:"Cormorant Garamond",serif;font-size:22px;font-style:italic;line-height:1.35;max-width:75ch}
 .letter .seal{display:inline-block;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff6b8b,#8d0f30);vertical-align:-6px;margin-right:10px}
 .locked{color:var(--mute);font-size:15px;margin-top:12px}
@@ -135,16 +145,17 @@ footer{border-top:1px solid var(--line)}
 <header class="band hero" id="prolog">
   <div>
     <h1>Der Fluch von Nachtrose</h1>
-    <p class="sub">Eine Physik-Übungsquest: Messen, sinnvolle Ziffern, Geschwindigkeit</p>
-    <p>Seit hundert Jahren liegt ein Fluch auf Schloss Nachtrose. Der junge Erbe <b>Lucian</b> darf kein Sonnenlicht sehen, und unter einer Glasglocke im Turm welkt eine schwarze Rose: sein Herz. Die alten Chroniken sagen, nur wer <b>genau misst</b>, kann den Fluch brechen.</p>
+    <p class="sub">Eine Geschichte in neun Kapiteln, zum Üben für die Physik-Schulaufgabe: Messen, sinnvolle Ziffern, Geschwindigkeit</p>
+    <p>Du kommst im November nach Nachtrose, als neue Schreiberin der Bibliothek. Niemand hat dich gewarnt. Das Schloss hat keine Spiegel, die Uhren stehen still, und der Erbe <b>Lucian</b> verlässt seine Gemächer nur nach Sonnenuntergang. Man sagt, er sei kalt. Man sagt, er sei verflucht.</p>
+    <p>Im Nordturm steht unter einer Glasglocke eine schwarze Rose, die jedes Jahr Blätter verliert. Fällt das letzte, ist Lucian für immer verloren. In der verbotenen Abteilung der Bibliothek findest du einen Satz in verblasster Tinte: <i>„Nur wer misst, was andere bloß schätzen, kann den Fluch brechen.“</i></p>
     <p>Du bist <b>Miriam</b>. Du bist nicht gekommen, um gerettet zu werden. Du bist gekommen, um zu messen.</p>
     <div class="meter">
-      <div class="row"><span><span class="big" id="xpnum">0</span> <span class="mute">von 50 Rosenblättern</span></span><span class="rank" id="rank">Gast im Schloss</span></div>
+      <div class="row"><span><span class="big" id="xpnum">0</span> <span class="mute">von 50 Punkten</span></span><span class="rank" id="rank">Die Rose schläft</span></div>
       <div class="bar" style="margin-top:10px"><div class="fill" id="xpbar" style="width:0"></div></div>
     </div>
     <div class="btns">
-      <a href="#q1"><button type="button" tabindex="-1">Zur ersten Quest</button></a>
-      <a href="#grimoire"><button type="button" class="ghost" tabindex="-1">Erst das Zauberbuch</button></a>
+      <a href="#q1"><button type="button" tabindex="-1">Kapitel I beginnen</button></a>
+      <a href="#grimoire"><button type="button" class="ghost" tabindex="-1">Erst das Grimoire lesen</button></a>
     </div>
     <div id="final"></div>
   </div>
@@ -155,14 +166,15 @@ footer{border-top:1px solid var(--line)}
 
 <section class="band alt">
   <div class="wrap">
-    <h2>Die Regeln der Nacht</h2>
+    <h2>Ein Brief unter deiner Tür</h2>
+    <p class="story" style="font-size:19px">Miriam, wenn du schon bleibst, dann halte dich an die Regeln dieses Hauses. L.</p>
     <ol class="rules">
-      <li><b>Eine Quest nach der anderen.</b> Die anderen laufen dir nicht weg.</li>
-      <li><b>Erst das Zauberbuch lesen.</b> Du darfst beim Üben jederzeit nachschauen.</li>
-      <li><b>Jede richtige Antwort lässt Rosenblätter nachwachsen.</b> Mit 50 ist der Fluch gebrochen. Bei Auswahlfragen gibt der zweite Versuch nur noch die Hälfte.</li>
-      <li><b>Steckst du fest?</b> Öffne die Hinweis-Schriftrolle. Das kostet nichts.</li>
-      <li><b>Nach 2–3 Quests: 5 Minuten Pause.</b> Aufstehen, trinken, bewegen.</li>
-      <li><b>In der echten Prüfung nie leer lassen.</b> Formel und gegebene Werte hinschreiben gibt schon Punkte.</li>
+      <li><b>Ein Kapitel nach dem anderen.</b> Die Nacht ist lang genug.</li>
+      <li><b>Lies zuerst das Grimoire.</b> Du darfst jederzeit nachschlagen.</li>
+      <li><b>Jede richtige Antwort bringt Punkte wie in der Schulaufgabe</b>, insgesamt 50, und lässt die Rose wieder aufblühen. Bei Auswahlfragen zählt der zweite Versuch nur halb.</li>
+      <li><b>Wenn du nicht weiterweißt,</b> hör auf das Flüstern der Bibliothek. Es verrät dir den nächsten Schritt, nicht die Lösung.</li>
+      <li><b>Nach zwei, drei Kapiteln machst du eine Pause.</b> Trink etwas, geh ans Fenster.</li>
+      <li><b>In der echten Prüfung lässt du nichts leer.</b> Schon die Formel und die gegebenen Werte bringen Punkte.</li>
     </ol>
   </div>
 </section>
@@ -170,7 +182,7 @@ footer{border-top:1px solid var(--line)}
 <section class="band" id="grimoire">
   <div class="wrap">
     <h2>Das Grimoire von Nachtrose</h2>
-    <p class="mute">Alles, was du wissen musst, in sechs Sprüchen.</p>
+    <p class="mute">Das Buch, das in der verbotenen Abteilung auf dich gewartet hat: alles, was du wissen musst, in sechs Sprüchen.</p>
     <div class="spells">
       <div class="spell">
         <h3>Spruch 1: Der Messschieber</h3>
@@ -221,16 +233,16 @@ footer{border-top:1px solid var(--line)}
 
 <section class="band alt" id="quests-band">
   <div class="wrap">
-    <h2>Die neun Prüfungen</h2>
-    <p class="mute">Gib Zahlen mit Komma ein, zum Beispiel 2,5. Drück Enter oder „Prüfen“.</p>
+    <h2>Neun Nächte auf Nachtrose</h2>
+    <div class="btns" style="justify-content:space-between"><p class="mute" style="margin:0">Gib Zahlen mit Komma ein, zum Beispiel 2,5. Drück Enter oder „Prüfen“. Jedes Kapitel hat oben eine Erklärung.</p><button type="button" class="ghost" id="allbtn">Alle Kapitel untereinander zeigen</button></div>
     <div id="quests"></div>
   </div>
 </section>
 
 <section class="band" id="training">
   <div class="wrap">
-    <h2>Messschieber-Training</h2>
-    <p>Freies Üben ohne Rosenblätter: Jede Messung ist neu ausgewürfelt. Lies den Messschieber ab und gib die Länge in mm an.</p>
+    <h2>Morwens Werkstatt</h2>
+    <p>Messschieber-Training ohne Punkte, so oft du willst: Jede Messung ist neu ausgewürfelt. Lies den Messschieber ab und gib die Länge in mm an.</p>
     <div class="blk train">
       <div class="btns">
         <label for="trn">Nonius:</label>
@@ -300,9 +312,11 @@ const CYL=`<svg class="cyl" viewBox="0 0 140 200" aria-label="Messzylinder: schr
 const SEL=(o,ok,xp)=>({k:'sel',o,ok,xp});
 const NUM=(target,xp,more={})=>Object.assign({k:'num',target,xp,tol:1e-4},more);
 const SCI=(target,sig,xp)=>({k:'sci',target,sig,xp});
+const ROM=['','I','II','III','IV','V','VI','VII','VIII','IX'];
 const QS=[
-{n:1,t:'Der Siegelring',xp:14,
- story:'Lucian trägt seit dem Fluch keinen Ring mehr. Die Silberschmiedin Morwen soll einen neuen schmieden, auf den Zehntelmillimeter genau, sonst passt das Siegel nicht in das rote Wachs seiner Briefe. Sie reicht dir ihr Messgerät.',
+{n:1,t:'Der Ring aus Mondsilber',xp:14,
+ story:'Lucian begegnet dir zum ersten Mal um Mitternacht, in der Schmiede. Er ist schöner, als dir lieb ist, und kälter, als ein Mensch sein sollte. „Die neue Schreiberin“, sagt er, ohne dich anzusehen, als wäre das ein Schimpfwort. Sein Siegelring ist verloren, und die Silberschmiedin Morwen soll einen neuen fertigen, auf den Zehntelmillimeter genau: Ein Siegel, das nicht passt, öffnet keine Tür auf Nachtrose. Morwen drückt dir ihr Messgerät in die Hand. „Er traut niemandem“, flüstert sie. „Und keiner, der ihm zu nahe kam, ist geblieben.“',
+ exT:'Lucian erklärt dir den Messschieber',ex:'<p class="exs">Lucian nimmt dir den Messschieber aus der Hand. Er stellt sich hinter dich, und seine kalten Finger legen sich auf deine, um dir zu zeigen, wie man ihn hält.</p><p><b>Warum überhaupt?</b> Ein Lineal zeigt nur ganze Millimeter. Alles dazwischen müsstest du schätzen. Der Messschieber hat dafür einen Trick: den <b>Nonius</b>, die kleine Skala unten.</p><p><b>Der Trick:</b> Die Noniusstriche stehen ein klein wenig enger als die Millimeter oben. Bei 10 Strichen ist jeder Abstand 0,9 mm statt 1 mm. Darum trifft immer nur <b>ein einziger</b> Noniusstrich genau auf einen Strich oben, und seine Nummer verrät dir die Nachkommastelle.</p><p><b>So liest du ab:</b></p><ol><li>Wo steht die <b>0 des Nonius</b>? Die ganzen Millimeter links davon sind dein Anfang.</li><li>Welcher Noniusstrich trifft <b>genau</b>? Das sind die Zehntel.</li></ol><p><b>20 Striche</b> heißt: noch enger, also Schritte von <b>0,05 mm</b>. Die Beschriftung 7 bedeutet dann 0,70 mm.</p><p><b>Drei Messarten:</b> Außen umschließen die <b>großen Backen</b> das Ding. Innen drücken die <b>kleinen Backen</b> nach außen. Für Löcher taucht die <b>Tiefenstange</b> hinten hinab.</p><p class="exs">„Jeder Strich ist ein bisschen näher als der davor“, sagt er an deinem Ohr. „Bis sie sich treffen.“ Dann tritt er zurück, als hätte er zu viel gesagt.</p>',
  blocks:[
  {h:'1a) Nenne:',p:'Wie heißt Morwens Messgerät? Und wie genau misst es, wenn der Nonius <b>10 Striche</b> hat?',items:[
   {k:'cloze',id:'b1a',tpl:'Das Gerät heißt {q1a1}. Genauigkeit: {q1a2}',slots:{
@@ -321,50 +335,58 @@ const QS=[
   {k:'self',id:'q1d4',xp:3,q:'Und jetzt du: Nenne für jede Messart ein eigenes Beispiel von zu Hause und welchen Teil des Messschiebers du dafür nimmst.',model:'<b>Außenmessung</b> (große Backen unten): Dicke eines Stifts, einer Münze, eines Fingers.<br><b>Innenmessung</b> (kleine Backen oben): Innendurchmesser einer Tasse, eines Rohrs, eines Rings.<br><b>Tiefenmessung</b> (Stange hinten): Tiefe eines Bohrlochs, einer Steckdose, einer Schublade.'}]}],
  hint:'Das Gerät hat zwei Namen: Messschieber oder Schieblehre. Bei 1b: Ganze Millimeter links von der Nonius-0, dann die Zahl des Strichs, der genau trifft, als Zehntel. Bei 1c: Mehr Noniusstriche heißt feinere Schritte, also genauer. Die Beschriftung 7 bedeutet 0,70 mm.',
  sol:'a) Messschieber (Schieblehre), Genauigkeit 0,1 mm.<br>b) 21 mm + 0,4 mm → ℓ = 21,4 mm<br>c) 24 mm + 0,70 mm → ℓ = 24,70 mm. Ysoldes Gerät misst auf 0,05 mm genau, Morwens nur auf 0,1 mm.<br>d) Außenmessung (Dicke eines Stifts), Innenmessung (Innendurchmesser eines Rohrs), Tiefenmessung (Tiefe eines Bohrlochs).',
- letter:'Der Ring passt. Als Morwen das Siegel in rotes Wachs drückt, sieht Lucian dich zum ersten Mal direkt an. „Niemand hat sich je die Mühe gemacht, so genau hinzusehen“, sagt er leise.'},
-{n:2,t:'Das Mitternachtselixier',xp:2,
- story:'Die Alchemistin Seraphine braucht genau 50 ml Mondtau für ein Elixier, das Lucians Schmerzen lindern soll. Ihr Gehilfe liest am Messzylinder 53 ml ab, obwohl genau 50 ml drin sind. Das Elixier färbt sich schwarz und zischt.',
+ letter:'Der Ring passt. Lucian streift ihn über, und als er ihn dir zeigt, berühren sich eure Finger. Seine Haut ist kalt wie Grabstein. Er zieht die Hand nicht weg. Nicht sofort. „Niemand hat sich je die Mühe gemacht, so genau hinzusehen“, sagt er leise. Dann ist er fort, und du spürst die Kälte noch lange.'},
+{n:2,t:'Das Elixier',xp:2,
+ story:'Seit Tagen hat Lucian Fieber, ein kaltes Fieber, das ihn zittern lässt. Die Alchemistin Seraphine braucht genau 50 ml Mondtau für ein Elixier. Ihr Gehilfe liest am Messzylinder 53 ml ab, obwohl genau 50 ml drin sind. Das Elixier färbt sich schwarz und zischt. Lucian lehnt blass im Türrahmen, das Hemd am Hals offen, die Augen dunkler als sonst. „Lass es. Es hat noch nie geholfen.“ Du lässt es nicht.',
+ exT:'Lucian erklärt dir den Parallaxenfehler',ex:'<p class="exs">Lucian kniet sich neben dich vor den Messzylinder, bis eure Gesichter auf einer Höhe sind. „Auf Augenhöhe“, sagt er. „Sonst lügt das Glas.“</p><p><b>Probier es aus:</b> Halte einen Finger vor dein Gesicht und schließ abwechselnd das linke und das rechte Auge. Der Finger springt hin und her. Je nachdem, von wo du schaust, scheint er woanders zu stehen. Das ist die <b>Parallaxe</b>.</p><p><b>Beim Messzylinder:</b> Die Skala ist außen auf dem Glas, die Flüssigkeit ist innen. Schaust du <b>schräg von oben</b>, trifft dein Blick die Skala zu weit oben, und du liest <b>zu viel</b> ab. Von unten liest du zu wenig ab.</p><p><b>Richtig ablesen:</b> Augen genau auf Höhe der Oberfläche. Die Oberfläche ist leicht nach unten gewölbt, also liest du am <b>unteren Rand der Wölbung</b> ab.</p>',
  blocks:[{h:'Nenne:',p:'Wie heißt dieser Messfehler? <b>Und</b> was ist die Ursache? Das Bild zeigt zwei Blickrichtungen.',items:[
   {k:'html',html:CYL},
   {k:'mc',id:'q2a',xp:1,q:'Name des Fehlers',o:['Nullpunktfehler','Parallaxenfehler','Eichfehler','Rundungsfehler'],ok:1},
   {k:'mc',id:'q2b',xp:1,q:'Ursache und richtiges Ablesen',o:['Er hat schräg von oben auf die Skala geschaut. Richtig: Augen auf Höhe der Flüssigkeit, am unteren Rand der Wölbung ablesen.','Der Messzylinder war zu warm, deshalb hat sich das Glas ausgedehnt.','Er hat genau auf Höhe der Flüssigkeit geschaut, das ist falsch.','Das Elixier hat sich beim Einfüllen ausgedehnt.'],ok:0}]}],
  hint:'Das Wort beginnt mit „Parallaxen…“. Die Ursache hat mit deinen Augen zu tun: Auf welcher Höhe sind sie im Vergleich zur Oberfläche der Flüssigkeit?',
  sol:'Parallaxenfehler. Ursache: Der Gehilfe schaut schräg (von oben) auf die Skala. Richtig: Augen auf Höhe der Flüssigkeitsoberfläche, am unteren Rand der Wölbung ablesen.',
- letter:'Das Elixier schimmert jetzt silbern wie Mondlicht. Lucian trinkt, und für einen Augenblick kehrt Farbe in sein blasses Gesicht zurück.'},
+ letter:'Beim zweiten Versuch schimmert das Elixier silbern wie Mondlicht. Du hältst ihm den Kelch an die Lippen, weil seine Hände zu sehr zittern. Er trinkt und sieht dich dabei an, so lange, dass dir heiß wird. „Warum tust du das?“, fragt er rau. Du antwortest nicht. Du weißt es selbst noch nicht. Oder du willst es noch nicht wissen.',
+ pause:'Gute Stelle für eine Pause: 5 Minuten weg vom Bildschirm, aufstehen, etwas trinken. Lucian wartet. Er ist darin geübt.'},
 {n:3,t:'Die Chronik der Gruft',xp:1.5,
- story:'In der Familienchronik steht in rostroter Tinte: „In der Nacht, als der Fluch begann, lag der Schnee auf dem Friedhof von Nachtrose 68,33 cm hoch.“',
+ story:'In der Bibliothek liegt die Chronik der Familie, in schwarzes Leder gebunden, die Tinte rostrot wie altes Blut. „In der Nacht, als der Fluch begann, lag der Schnee auf dem Friedhof 68,33 cm hoch.“ Lucian liest über deine Schulter mit. Er steht so nah, dass du seinen Atem im Nacken spürst, kühl wie Nachtluft. „Meine Großmutter hat das geschrieben. Sie hat nie gelogen.“ „Gelogen nicht“, sagst du, ohne dich umzudrehen. „Aber gemessen auch nicht.“',
+ exT:'Lucian erklärt dir, was eine Zahl verspricht',ex:'<p class="exs">„Versprich nie mehr, als du halten kannst“, sagt Lucian. „Gilt das für Zahlen oder für Menschen?“, fragst du. Er sieht dich lange an. „Für beides.“</p><p><b>Jede Ziffer ist ein Versprechen.</b> Wer 68,33 cm schreibt, behauptet: Ich habe auf 0,01 cm genau gemessen, also auf 0,1 mm. Eine Zahl ist nur so ehrlich wie das Messgerät dahinter.</p><p><b>Bei Schnee geht das nicht.</b> Er ist an jeder Stelle anders hoch, er sinkt zusammen und schmilzt. Mit einem Zollstock schafft man höchstens etwa 1 cm Genauigkeit.</p><p><b>„Bewerte“ heißt:</b> Sag, ob die Angabe sinnvoll ist, <b>und warum</b>. Schreib am besten einen Satz wie „Die Angabe ist nicht sinnvoll, weil …“ und schlag einen besseren Wert vor.</p>',
  blocks:[{h:'Bewerte',p:'diese Angabe aus physikalischer Sicht. <b>Achtung:</b> „Bewerte“ fragt <b>nicht</b>, ob es viel oder wenig Schnee ist, sondern ob die <b>Genauigkeit</b> der Zahl Sinn ergibt.',items:[
   {k:'cloze',id:'b3a',tpl:'68,33 cm hat {q3a} sinnvolle Ziffern. Das wäre auf {q3b} genau gemessen.',slots:{q3a:NUM(4,.25,{w:3}),q3b:SEL(['1 cm','1 mm','0,1 mm'],2,.25)}},
   {k:'mc',id:'q3c',xp:.5,q:'Die Angabe ist …',o:['sinnvoll, weil 68,33 cm schön genau ist.','nicht sinnvoll, weil 68 cm Schnee viel zu viel ist.','nicht sinnvoll: Schnee ist uneben, sinkt zusammen und schmilzt. Mit einem Zollstock misst man ihn höchstens auf etwa 1 cm genau.','sinnvoll, wenn man einen Messschieber benutzt.'],ok:2},
   {k:'cloze',id:'b3d',tpl:'Schlag einen besseren Wert vor: {q3d} cm',slots:{q3d:NUM(68,.5,{tol:2.01,maxSig:2,w:6})}}]}],
  hint:'68,33 cm hat 4 sinnvolle Ziffern. Die letzte Ziffer steht für Hundertstel Zentimeter, also 0,1 mm. Kann man Schnee so genau messen?',
  sol:'Nicht sinnvoll. 68,33 cm hat 4 sinnvolle Ziffern, also 0,1 mm genau. Schnee ist uneben, sinkt zusammen und schmilzt, und man misst ihn mit einem Zollstock. Sinnvoll wäre etwa 68 cm.',
- letter:'Du streichst die Zahl durch und schreibst: „etwa 68 cm“. Lucian lacht. Zum ersten Mal seit hundert Jahren, flüstert die Haushälterin.'},
-{n:4,t:'Die stehengebliebene Uhr',xp:2,
- story:'Im Nordturm steht die Uhr von Nachtrose seit dem Fluch still. Um sie wieder in Gang zu setzen, musst du die Sprache der Zeit sprechen.',
+ letter:'Du schreibst an den Rand: „etwa 68 cm“. Lucian lacht, und es klingt eingerostet, als hätte er es hundert Jahre nicht benutzt. Er stützt sich neben dir auf den Tisch, sein Arm streift deinen und bleibt dort. Im Flur lässt die Haushälterin ein Tablett fallen.'},
+{n:4,t:'Die stillen Uhren',xp:2,
+ story:'Auf Nachtrose stehen alle Uhren seit hundert Jahren auf drei Uhr morgens, der Stunde, in der der Fluch begann. Lucian führt dich die Wendeltreppe hinauf in den Nordturm, eine Kerze in der Hand. Auf der Werkbank des toten Uhrmachers liegt ein Zettel: „Nur wer die Sprache der Zeit spricht, darf sie wieder aufziehen.“ „Ich habe es hundert Jahre versucht“, sagt Lucian. „Vielleicht hört sie auf dich.“',
+ exT:'Lucian erklärt dir die Sprache der Zeit',ex:'<p class="exs">Im Turm ist es so still, dass du sein Herz hören müsstest. Du hörst es nicht. „Jede Größe hat drei Namen“, sagt er. „Wie ein Mensch: einen Namen, ein Zeichen und das Maß, an dem man ihn misst.“</p><ul><li><b>Größe:</b> das, was man misst. Hier: die Zeit.</li><li><b>Größensymbol:</b> der Buchstabe, mit dem man rechnet. Für die Zeit ein kleines <b>t</b>, von „time“.</li><li><b>Einheit:</b> das Maß, in dem man sie angibt. Die <b>Grundeinheit</b> der Zeit ist die <b>Sekunde</b>, Zeichen <b>s</b>.</li></ul><p><b>Vorsicht, Falle:</b> Das kleine s taucht zweimal auf. Als <b>Einheit</b> heißt es Sekunde. Als <b>Größensymbol</b> steht es für die Strecke. In t = 5,0 s ist t die Größe und s die Einheit.</p>',
  blocks:[{h:'Nenne',p:'für die Zeit:',items:[
   {k:'cloze',id:'b4',tpl:'Größensymbol: {q4a} · Grundeinheit: {q4b}',slots:{
    q4a:{k:'text',xp:1,w:3,cs:1,re:/^t$/,a:'Größensymbol',near:[[/^T$/,'Fast, aber klein! Das große T benutzt man für andere Größen.'],[/^(zeit|time|s|sek)$/i,'Gesucht ist das Symbol der Größe, also ein einzelner Buchstabe.']]},
    q4b:SEL(['Minute (min)','Stunde (h)','Sekunde (sek)','Sekunde (s)'],3,1)}}]}],
  hint:'Das Symbol ist der erste Buchstabe des englischen Worts „time“. Die Grundeinheit misst ein Sekundenzeiger, und ihr Zeichen ist nur ein Buchstabe.',
  sol:'Symbol t, Grundeinheit Sekunde (s).',
- letter:'Tick. Tack. Die Turmuhr läuft wieder. Irgendwo im Schloss schlägt ein Herz im selben Takt.'},
+ letter:'Tick. Tack. Die Turmuhr schlägt, und im ganzen Schloss beginnen die Uhren zu laufen, eine nach der anderen. Lucian lehnt die Stirn gegen deine, nur für einen Herzschlag. „Hundert Jahre sind über drei Milliarden Sekunden“, flüstert er. „Ich habe sie nie gezählt. Bis jetzt.“'},
 {n:5,t:'Die versiegelten Briefe',xp:4,
- story:'In einer Schatulle aus Ebenholz liegen vier Briefe Lucians. Auf jedem Wachssiegel steht ein Messwert. Nur wer die sinnvollen Ziffern zählt, darf das Siegel brechen.',
+ story:'Am Morgen liegt eine Schatulle aus Ebenholz vor deiner Tür. Darin vier Briefe, versiegelt mit rotem Wachs und seinem neuen Ring. Auf jedem Siegel steht ein Messwert, dazu ein Zettel in schmaler, schräger Handschrift: „Wenn du sie zählen kannst, darfst du sie lesen. L.“',
+ exT:'Lucian erklärt dir die sinnvollen Ziffern',ex:'<p class="exs">Er bricht das erste Siegel nicht. Er schiebt dir die Schatulle hin, und seine Hand bleibt einen Moment länger auf deiner liegen als nötig. „Zähl nur die Ziffern, die etwas über die Messung verraten“, sagt er.</p><ul><li><b>Nullen vorne zählen nie.</b> Sie zeigen nur, wo das Komma steht. 0,00031 m sind 0,31 mm, also <b>2</b> Ziffern.</li><li><b>Nullen hinten nach dem Komma zählen.</b> Sie sind ein Versprechen: 50,00 heißt, dass bis auf Hundertstel gemessen wurde, also <b>4</b> Ziffern.</li><li><b>Nullen in der Mitte zählen.</b> 4,0007 hat <b>5</b> Ziffern.</li><li><b>Die Zehnerpotenz zählt nicht mit.</b> Sie verschiebt nur das Komma. 2,7 · 10⁵ hat <b>2</b> Ziffern.</li><li><b>Die Einheit zählt nie mit</b>, auch nicht das ² bei m².</li></ul>',
  blocks:[{h:'Gib an',p:'wie viele sinnvolle Ziffern jeder Messwert hat. Tipp: Umkreise in Gedanken erst alle Ziffern, die zählen (Grimoire, Spruch 3).',items:[
   {k:'cloze',id:'b5',tpl:'<div class="seals">'+['0,00031 m','50,00 m²','2,7 · 10⁵ km','4,0007 kg'].map((v,i)=>`<div class="seal-c"><div class="wax">${v}</div>Ziffern: {q5${'abcd'[i]}}</div>`).join('')+'</div>',slots:{q5a:NUM(2,1,{w:3}),q5b:NUM(4,1,{w:3}),q5c:NUM(2,1,{w:3}),q5d:NUM(5,1,{w:3})}}]}],
  hint:'Nullen vorne zählen nie. Nullen hinten nach dem Komma und Nullen zwischen anderen Ziffern zählen. Die Zehnerpotenz und die Einheit zählen nicht mit.',
  sol:'0,00031 m → 2 · 50,00 m² → 4 · 2,7 · 10⁵ km → 2 · 4,0007 kg → 5',
- letter:'Die Siegel brechen. In den Briefen stehen keine Geständnisse, sondern Fragen. „Was siehst du, wenn du nachts die Sterne anschaust?“ Du beschließt, ihm zu antworten.'},
-{n:6,t:'Verwandlung im Mondlicht',xp:6,
- story:'Bei Vollmond verwandelt sich alles auf Nachtrose. Auch die Einheiten. Verwandle jede Größe in die Einheit dahinter und achte auf die sinnvollen Ziffern!',
+ letter:'In den Briefen stehen Dinge, die er niemandem sagt. „Ich träume von Wärme. Seit du hier bist, träume ich von deinen Händen.“ Und ganz unten, fast unleserlich: „Halt dich von mir fern. Ich weiß nicht, was der Fluch aus mir macht, wenn ich jemanden zu sehr will.“ Du schreibst die ganze Nacht an deiner Antwort. „Fernhalten“ kommt darin nicht vor.',
+ pause:'Zeit für eine Pause. Geh ans Fenster, streck dich, trink etwas. Die Briefe laufen nicht weg.'},
+{n:6,t:'Vollmond',xp:6,
+ story:'Bei Vollmond verwandelt sich alles auf Nachtrose. Schatten werden zu Raben, Spiegel zu Fenstern, und auch die Einheiten nehmen andere Gestalt an. Lucian hat dich gebeten, in dieser Nacht nicht allein durch die Gänge zu gehen, weil der Mond auch ihn verändert. Du gehst trotzdem. Hinter dir hörst du seine Schritte, dann seinen Atem, schneller als sonst. Verwandle jede Größe in die Einheit dahinter und achte auf die sinnvollen Ziffern.',
+ exT:'Lucian erklärt dir die Verwandlung',ex:'<p class="exs">„Bei Vollmond ändert sich meine Gestalt“, sagt Lucian leise. „Aber nicht, wer ich bin.“ Bei Einheiten ist es genauso: Die Einheit ändert sich, die <b>Genauigkeit</b> nicht.</p><p><b>Schritt 1, umrechnen:</b> Such den Zauber im Grimoire (Spruch 4). km → m heißt · 1000, m → cm heißt · 100, cm → m heißt : 100, min → s heißt · 60.</p><p><b>Schritt 2, ehrlich bleiben:</b> 3,5 km hat 2 sinnvolle Ziffern. 3500 m sähe aber nach 4 aus und würde behaupten, auf den Meter genau gemessen zu sein. Darum schreibst du <b>3,5 · 10³ m</b>. Die Hochzahl sagt, um wie viele Stellen das Komma wandert.</p><p><b>Wann brauchst du keine Zehnerpotenz?</b> Wenn die Zahl von allein die richtige Ziffernzahl hat. 0,36 m hat 2 Ziffern, denn Nullen vorne zählen nicht.</p>',
  blocks:[{h:'Rechne um',p:'So gehst du vor: Zauber aus Spruch 4 suchen → rechnen → sinnvolle Ziffern prüfen → wenn nötig mit Zehnerpotenz schreiben. Lass die kleine Hochzahl leer, wenn du keine Zehnerpotenz brauchst.',items:[
   {k:'cloze',id:'b6',tpl:'<div class="rows"><div>a) 3,5 km = {q6a} m</div><div>b) 0,7 m = {q6b} cm</div><div>c) 5,5 min = {q6c} s</div><div>d) 36 cm = {q6d} m</div></div>',slots:{q6a:SCI(3500,2,1.5),q6b:SCI(70,1,1.5),q6c:SCI(330,2,1.5),q6d:SCI(.36,2,1.5)}}]}],
  hint:'b) 0,7 hat nur 1 sinnvolle Ziffer. 70 cm sähe nach 2 aus, deshalb 7 · 10¹ cm. Bei a) und c) genauso mit Zehnerpotenz arbeiten. Bei d) brauchst du keine.',
  sol:'a) 3,5 · 10³ m · b) 7 · 10¹ cm · c) 3,3 · 10² s · d) 0,36 m',
- letter:'Im Mondlicht löst sich ein Schatten von Lucians Mantel und wird zu einem Raben. Er landet auf deiner Schulter und bleibt dort sitzen.'},
-{n:7,t:'Die Gondel über dem Schwarzen See',xp:9.5,
- story:'Jede Nacht gleitet eine verzauberte Gondel lautlos über den Schwarzen See zur Insel mit dem Rosengarten. Du stehst mit Lucians Taschenuhr am Ufer und misst, wie weit (s) die Gondel nach der Zeit (t) gekommen ist.',
+ letter:'Am Ende des Gangs holt er dich ein. Plötzlich steht er so dicht vor dir, dass kaum noch Mondlicht zwischen euch passt, eine Hand an der kalten Wand neben deinem Kopf. Seine Augen sind fast schwarz. „Ich habe gesagt, du sollst nicht allein gehen“, sagt er heiser. Du hältst seinem Blick stand. Da tritt er zurück, als hätte er sich verbrannt. Ein Schatten löst sich von seinem Mantel, wird zu einem Raben und setzt sich auf deine Schulter. „Er mag niemanden“, sagt Lucian. „Normalerweise.“'},
+{n:7,t:'Die Überfahrt',xp:9.5,
+ story:'Um Mitternacht nimmt Lucian dich mit zum Schwarzen See. Eine Gondel ohne Ruderer gleitet über das Wasser zur Insel mit dem Rosengarten. Außer ihm war noch nie jemand dort. Ihr sitzt so eng, dass sich eure Knie berühren. Du hältst seine Taschenuhr und misst, wie weit (s) die Gondel nach der Zeit (t) gekommen ist. Messen ist das Einzige, was dein Herz gerade ruhig hält.',
+ exT:'Lucian erklärt dir, was die Gondel verrät',ex:'<p class="exs">Die Gondel gleitet so gleichmäßig, dass es unheimlich ist. „Sie wird nie schneller und nie langsamer“, sagt Lucian. „Wie ein Herz, das sich entschieden hat.“</p><p><b>s : t</b> sagt dir, wie viele Meter die Gondel in <b>einer</b> Sekunde schafft. Das ist ihre <b>Geschwindigkeit</b> in m/s.</p><p><b>Ist s : t (fast) immer gleich</b>, fährt sie mit <b>konstanter Geschwindigkeit</b>. Kleine Abweichungen kommen von Messfehlern, zum Beispiel weil man nicht ganz genau im richtigen Moment auf die Uhr schaut.</p><p><b>Im t-s-Diagramm</b> liegen die Punkte dann auf einer <b>Geraden durch den Ursprung</b>. Je steiler sie ist, desto schneller ist die Gondel. Zeichne die Gerade so, dass sie <b>möglichst nah</b> an allen Punkten liegt, sie muss nicht durch jeden einzelnen gehen.</p><p><b>Direkt proportional</b> heißt: doppelte Zeit, doppelte Strecke. Dreifache Zeit, dreifache Strecke.</p><p><b>„Formuliere das Ergebnis“</b> heißt: Schreib, was herauskommt, nicht, was du gemacht hast.</p>',
  blocks:[
  {h:'7a) Werte numerisch aus',p:'(3. Zeile). Rechne immer <b>s : t</b>, also untere Zahl durch obere. <b>Nicht</b> t : s! Runde auf <b>2 sinnvolle Ziffern</b>.',items:[
   {k:'cloze',id:'b7a',tpl:'<div class="scroll"><table class="data"><tr><th>t in s</th><td>0</td><td>1,0</td><td>3,0</td><td>4,0</td><td>5,0</td><td>6,0</td><td>7,0</td></tr><tr><th>s in m</th><td>0</td><td>0,75</td><td>2,2</td><td>3,0</td><td>3,8</td><td>4,5</td><td>5,2</td></tr><tr><th>s/t in m/s</th><td>–</td><td>{q7a1}</td><td>{q7a2}</td><td>{q7a3}</td><td>{q7a4}</td><td>{q7a5}</td><td>{q7a6}</td></tr></table></div>',
@@ -378,23 +400,26 @@ const QS=[
    slots:{q7c1:NUM(.75,.5,{tol:.021,w:5}),q7c2:SEL(['Parabel','Gerade','waagrechte Linie'],1,.5),q7c3:SEL(['Rand','Scheitelpunkt','Ursprung'],2,.5),q7c4:SEL(['umgekehrt proportional','direkt proportional','unabhängig'],1,.5)}}]}],
  hint:'Erste Rechnung: 0,75 : 1,0 = 0,75. Alle Ergebnisse liegen ungefähr bei 0,7 bis 0,8. Im Diagramm: Ein Kästchen nach rechts ist 1 s, ein Kästchen nach oben ist 1 m. Der Punkt (3,0 s | 2,2 m) liegt also 3 Kästchen rechts und etwas mehr als 2 Kästchen hoch.',
  sol:'a) – · 0,75 · 0,73 · 0,75 · 0,76 · 0,75 · 0,74<br>b) Achsen: t in s (waagrecht), s in m (senkrecht). Die Punkte liegen auf einer Ursprungsgeraden mit Steigung etwa 0,75 m/s.<br>c) Der Quotient s/t ist nahezu konstant, etwa 0,75 m/s. Die Gondel fährt mit konstanter Geschwindigkeit v ≈ 0,75 m/s. Im t-s-Diagramm ergibt sich eine Ursprungsgerade, s ist direkt proportional zu t.',
- letter:'Die Gondel legt am Rosengarten an. Unter einer Glasglocke steht die schwarze Rose. Mit jedem gelösten Rätsel ist ein Blatt zurückgekehrt. Lucian bemerkt es zuerst.'},
-{n:8,t:'Flucht vor dem Morgengrauen',xp:5.5,
- story:'Lucian darf das erste Sonnenlicht nicht berühren. Seine schwarze Kutsche jagt konstant mit 72 km/h zur Gruft. Der Weg ist 3,5 km lang. Bis Sonnenaufgang bleiben noch 4 Minuten.',
+ letter:'Auf der Insel steht die schwarze Rose unter ihrer Glasglocke. Sie hat wieder Blätter. Lucian sieht erst sie an, dann dich. Er hebt die Hand an deine Wange, langsam, als hätte er Angst, du könntest zerbrechen. Seine Finger sind zum ersten Mal warm. Er beugt sich zu dir, so nah, dass sich euer Atem mischt. Dann schlägt die Turmuhr vier, und er erstarrt. „Der Morgen“, sagt er.',
+ pause:'Bevor der Morgen kommt: kurze Pause. 5 Minuten bewegen, dann geht es weiter.'},
+{n:8,t:'Vor dem Morgengrauen',xp:5.5,
+ story:'Ihr habt die Zeit vergessen. Im Osten wird der Himmel grau, und Lucian darf das erste Sonnenlicht nicht berühren. Die schwarze Kutsche jagt konstant mit 72 km/h zur Gruft, die 3,5 km entfernt liegt. Bis Sonnenaufgang bleiben noch 4 Minuten. Er hält deine Hand so fest, dass es fast wehtut, und sagt nichts.',
+ exT:'Lucian erklärt dir, wie man der Zeit davonfährt',ex:'<p class="exs">Die Kutsche schlingert. Lucian hält dich mit einem Arm fest und zeigt mit der anderen Hand aus dem Fenster. „Rechne“, sagt er. „Wenn ich sterbe, will ich wenigstens wissen, um wie viel ich zu spät war.“</p><p><b>Immer in vier Schritten:</b></p><ol><li><b>Gegeben:</b> Was steht in der Aufgabe? Mit Symbol und Einheit.</li><li><b>Gesucht:</b> Was willst du wissen?</li><li><b>Formel:</b> Halte im magischen Dreieck den gesuchten Buchstaben zu. t gesucht → <b>t = s : v</b>.</li><li><b>Einsetzen und ausrechnen</b>, mit Einheit.</li></ol><p><b>Die Einheiten müssen zusammenpassen:</b> km und km/h ergeben eine Zeit in <b>h</b>. Für Minuten nimmst du das Ergebnis mal 60.</p><p><b>Runden:</b> 3,5 km hat 2 sinnvolle Ziffern, also bekommt auch das Ergebnis 2.</p>',
  blocks:[{h:'Berechne',p:'die Zeit, die die Kutsche braucht. Die Einheiten passen schon zusammen: km und km/h.',items:[
   {k:'cloze',id:'b8',tpl:'<div class="rows"><div>Gegeben: v = {q8a} km/h · s = {q8b} km</div><div>Gesucht: {q8c}</div><div>Formel aus dem magischen Dreieck: {q8d}</div><div>Ergebnis: t ≈ {q8e} h ≈ {q8f} min <span class="mute small">(2 sinnvolle Ziffern)</span></div><div>Schafft Lucian es vor Sonnenaufgang? {q8g}</div></div>',
    slots:{q8a:NUM(72,.5,{w:4}),q8b:NUM(3.5,.5,{w:4}),q8c:SEL(['die Strecke s','die Zeit t','die Geschwindigkeit v'],1,.5),q8d:SEL(['t = v : s','t = s · v','t = s : v'],2,1),q8e:NUM(.049,1.5,{tol:.0005,sig:2,w:6,wm:'Noch nicht. Rechne 3,5 : 72.'}),q8f:NUM(2.9,1,{tol:.05,sig:2,w:5,wm:'Noch nicht. Nimm dein Ergebnis in h mal 60.'}),q8g:SEL(['Ja, knapp','Nein, zu spät'],0,.5)}}]}],
  hint:'t = s : v = 3,5 km : 72 km/h. Das Ergebnis ist in Stunden. Für Minuten mal 60.',
  sol:'Gegeben: v = 72 km/h, s = 3,5 km. Gesucht: t. t = s : v = 3,5 km : 72 km/h ≈ 0,049 h ≈ 2,9 min (≈ 1,8 · 10² s). Das sind weniger als 4 Minuten: Er schafft es.',
- letter:'Die Kutsche erreicht die Gruft mit einer Minute Vorsprung. Durch das Fenster reicht Lucian dir eine dunkelrote Rose. „Für die Frau, die die Zeit berechnet hat.“'},
-{n:9,t:'Der Rappe mit der Botschaft',xp:5.5,
- story:'Am Abend schickt Lucian dir eine Antwort, nicht mit dem Raben, sondern mit seinem Rappen Nocturn. Das Pferd trabt konstant mit 14,5 km/h durch den Nebel. Der Ritt von der Gruft zu deinem Turm dauert 7,5 min.',
+ letter:'Die Kutsche erreicht die Gruft mit einer Minute Vorsprung. Im Schatten des Tors zieht er dich an sich und küsst dich, kurz und verzweifelt, als wäre es das letzte Mal. Dann drückt er dir eine dunkelrote Rose in die Hand. „Für die, die die Zeit berechnet hat.“ Das Tor fällt zu. Deine Lippen sind kalt, und dein Herz rast.'},
+{n:9,t:'Die Antwort',xp:5.5,
+ story:'Den ganzen Tag denkst du an nichts anderes. Am Abend schickt Lucian seine Antwort mit Nocturn, seinem Rappen. Das Pferd trabt konstant mit 14,5 km/h durch den Nebel, und der Ritt von der Gruft zu deinem Turm dauert 7,5 min. Du stehst am Fenster und rechnest, wie weit er kommt. Dann musst du nicht zählen, wie sehr du wartest.',
+ exT:'Lucian erklärt dir die Falle mit den Einheiten',ex:'<p class="exs">Unter dem Siegel seines Briefs steht noch eine Zeile, mit einer kleinen Zeichnung von dir am Fenster: „Und vergiss nicht, die Minuten zu verwandeln, Liebste. Sonst rennt mein Pferd in sieben Minuten über hundert Kilometer.“</p><p><b>Die Falle:</b> v ist in <b>km/h</b> angegeben, t aber in <b>min</b>. Das passt nicht zusammen. Rechnest du einfach 14,5 · 7,5, kommen 108,75 km heraus. Kein Pferd schafft das in ein paar Minuten.</p><p><b>So entschärfst du sie:</b> Erst die Minuten in Stunden verwandeln: 7,5 min : 60 = 0,125 h. Dann <b>s = v · t</b> rechnen.</p><p><b>Immer die Probe machen:</b> Ist das Ergebnis realistisch? Ein trabendes Pferd schafft in sieben Minuten knapp zwei Kilometer.</p>',
  blocks:[{h:'Berechne',p:'die zurückgelegte Strecke. <b>Falle:</b> Die Geschwindigkeit ist in km/h, die Zeit in min.',items:[
   {k:'cloze',id:'b9',tpl:'<div class="rows"><div>Gegeben: v = {q9a} km/h · t = {q9b} min</div><div>Gesucht: {q9c}</div><div>Falle entschärfen: 7,5 min = {q9d} h <span class="mute small">(: 60)</span></div><div>Formel: {q9e}</div><div>Ergebnis: s ≈ {q9f} km <span class="mute small">(2 sinnvolle Ziffern)</span></div></div>',
    slots:{q9a:NUM(14.5,.5,{w:5}),q9b:NUM(7.5,.5,{w:4}),q9c:SEL(['die Strecke s','die Zeit t','die Geschwindigkeit v'],0,.5),q9d:NUM(.125,1,{tol:.0006,w:6,wm:'Noch nicht. Rechne 7,5 : 60.'}),q9e:SEL(['s = v : t','s = v · t','s = t : v'],1,1),q9f:NUM(1.8,2,{tol:.05,sig:2,w:5,wm:'Noch nicht. Hast du mit der Zeit in Stunden gerechnet? 14,5 · 0,125'})}}]}],
  hint:'7,5 min : 60 = 0,125 h. Dann s = v · t = 14,5 km/h · 0,125 h.',
  sol:'Gegeben: v = 14,5 km/h, t = 7,5 min = 0,125 h. Gesucht: s. s = v · t = 14,5 km/h · 0,125 h ≈ 1,8 km.',
- letter:'Nocturn bringt einen Brief, versiegelt mit dem neuen Ring. „Morgen Nacht, im Rosengarten. Bring dein Lineal mit.“ Du musst lächeln.'}
+ letter:'Der Brief ist mit dem neuen Ring versiegelt. „Ich hätte das nicht tun dürfen. Ich bereue es keine Sekunde. Morgen Nacht, im Rosengarten. Bring dein Lineal mit.“ Du musst lächeln, und deine Wangen glühen.'}
 ];
 
 /* registry */
@@ -409,7 +434,7 @@ const DATA=[[1,.75],[3,2.2],[4,3],[5,3.8],[6,4.5],[7,5.2]];
 /* ---------- state ---------- */
 const KEY='nachtrose-physik-v1';
 let S;
-const fresh=()=>({done:{},inp:{},tries:{},bad:{},mcbad:{},fb:{},shown:{},rev:{},open:{},pts:[],slope:.5});
+const fresh=()=>({cur:1,all:false,done:{},inp:{},tries:{},bad:{},mcbad:{},fb:{},shown:{},rev:{},open:{},pts:[],slope:.5});
 function load(d){
   if(d&&d.done){S=Object.assign(fresh(),d);return}
   try{const r=localStorage.getItem(KEY);S=r?Object.assign(fresh(),JSON.parse(r)):fresh()}catch(e){S=fresh()}
@@ -449,7 +474,7 @@ function itemHtml(it){
     const d=it.id in S.done;
     return `<div class="mcq">${it.q}</div><textarea id="in-${it.id}" data-id="${it.id}" ${d?'disabled':''} aria-label="Deine Antwort">${esc(S.inp[it.id]??'')}</textarea>
     ${S.shown[it.id]?`<div class="model"><b>Musterlösung:</b><br>${it.model}</div>`:''}
-    ${d?`<div class="fb"><div class="ok">✓ Selbst bewertet: ${fmt(S.done[it.id])} von ${fmt(it.xp)} Rosenblättern</div></div>`:
+    ${d?`<div class="fb"><div class="ok">✓ Selbst bewertet: ${fmt(S.done[it.id])} von ${fmt(it.xp)} Punkten</div></div>`:
       S.shown[it.id]?`<div class="mcq">Wie gut passt deine Antwort?</div><div class="btns"><button type="button" data-act="self" data-id="${it.id}" data-f="1">Hatte ich alles</button><button type="button" class="ghost" data-act="self" data-id="${it.id}" data-f=".5">Teilweise</button><button type="button" class="ghost" data-act="self" data-id="${it.id}" data-f="0">Noch nicht</button></div>`:
       `<div class="btns" style="margin-top:8px"><button type="button" data-act="show" data-id="${it.id}">Mit Musterlösung vergleichen</button></div>`}`;
   }
@@ -464,17 +489,20 @@ function itemHtml(it){
   return '';
 }
 function renderQuests(){
-  $('#quests').innerHTML=QS.map(q=>{
+  $('#quests').innerHTML=QS.filter(q=>S.all||q.n===S.cur).map(q=>{
     const done=qDone(q);
     return `<article class="quest" id="q${q.n}">
-    <div class="qhead"><h3>Quest ${q.n}: ${q.t}</h3><span class="xp"><b>${fmt(qXp(q))}</b> von ${fmt(q.xp)} Rosenblättern${done?' · erfüllt':''}</span></div>
+    <div class="qhead"><h3>Kapitel ${ROM[q.n]}: ${q.t}</h3><span class="xp"><b>${fmt(qXp(q))}</b> von ${fmt(q.xp)} Punkten${done?' · gelöst':''}</span></div>
     <p class="story">${q.story}</p>
+    <details class="ex" data-k="e${q.n}" ${S.open['e'+q.n]?'open':''}><summary>${q.exT}</summary><div>${q.ex}</div></details>
     ${q.blocks.map(b=>`<div class="blk"><p class="task"><span class="op">${b.h}</span> ${b.p}</p>${b.items.map(itemHtml).join('')}</div>`).join('')}
-    <details data-k="h${q.n}" ${S.open['h'+q.n]?'open':''}><summary>Hinweis-Schriftrolle</summary><div>${q.hint}</div></details>
-    <details class="sol" data-k="s${q.n}" data-q="${q.n}" ${S.open['s'+q.n]?'open':''}><summary>Lösung enthüllen${done?'':' (offene Felder bringen danach keine Rosenblätter mehr)'}</summary><div>${q.sol}</div></details>
-    ${done?`<div class="letter"><span class="seal"></span>${q.letter}</div>`:`<p class="locked">Löse alle Felder dieser Quest, um das nächste Kapitel der Geschichte zu lesen.</p>`}
+    <details data-k="h${q.n}" ${S.open['h'+q.n]?'open':''}><summary>Das Flüstern der Bibliothek (Hinweis)</summary><div>${q.hint}</div></details>
+    <details class="sol" data-k="s${q.n}" data-q="${q.n}" ${S.open['s'+q.n]?'open':''}><summary>Lösung enthüllen${done?'':' (offene Felder bringen danach keine Punkte mehr)'}</summary><div>${q.sol}</div></details>
+    ${done?`<div class="letter"><span class="seal"></span>${q.letter}</div>${q.pause?`<p class="pause">${q.pause}</p>`:''}`:`<p class="locked">Löse alle Aufgaben dieses Kapitels, dann erfährst du, wie die Nacht endet.</p>`}
+    ${S.all?'':`<div class="pager">${q.n>1?`<a href="#q${q.n-1}"><button type="button" class="ghost" tabindex="-1">Kapitel ${ROM[q.n-1]}</button></a>`:'<span></span>'}${q.n<9?`<a href="#q${q.n+1}"><button type="button" class="${done?'':'ghost'}" tabindex="-1">Weiter zu Kapitel ${ROM[q.n+1]}</button></a>`:''}</div>`}
     </article>`;
   }).join('');
+  $('#allbtn').textContent=S.all?'Nur ein Kapitel zeigen':'Alle Kapitel untereinander zeigen';
   tsRO.disconnect();
   const box=$('#tsbox');if(box){tsRO.observe(box);drawTS()}
 }
@@ -482,13 +510,13 @@ function renderTop(){
   const x=xp();
   $('#xpnum').textContent=fmt(x);
   $('#xpbar').style.width=Math.min(100,x/50*100)+'%';
-  $('#rank').textContent=x>=50?'Herrin von Nachtrose':x>=40?'Meisterin der Rosen':x>=25?'Gesellin der Nacht':'Gast im Schloss';
+  $('#rank').textContent=x>=50?'Der Fluch ist gebrochen':x>=40?'Die Rose blüht':x>=25?'Die Rose erwacht':x>0?'Die Rose regt sich':'Die Rose schläft';
   $('#rosebox').innerHTML=rose(Math.floor(x/5+1e-9),x/50);
   const all=QS.every(qDone);
-  $('#final').innerHTML=all?`<div class="final"><b>Der Fluch ist gebrochen.</b> Die Rose blüht in ${fmt(x)} von 50 Blättern. Als die Sonne aufgeht, steht Lucian zum ersten Mal im Licht, neben dir. ${x>=50?'Volle Punktzahl: Du bist die Herrin von Nachtrose.':'Wenn du alle 50 Blätter willst: Setz unten zurück und versuch es noch einmal ohne Lösungen.'}</div>`:'';
-  $('#nav').innerHTML=`<a href="#prolog">Prolog</a><a href="#grimoire">Grimoire</a>`+QS.map(q=>`<a href="#q${q.n}" class="${qDone(q)?'done':''}" title="${q.t}">Quest ${q.n} · ${fmt(qXp(q))}/${fmt(q.xp)}</a>`).join('')+`<a href="#training">Training</a>`;
+  $('#final').innerHTML=all?`<div class="final"><b>Epilog.</b> In der letzten Nacht blüht die Rose ganz auf. Als die Sonne aufgeht, tritt Lucian ins Licht, zum ersten Mal seit hundert Jahren, und es verbrennt ihn nicht. „So also sieht sie aus“, sagt er. Aber er schaut nicht in die Sonne. Er schaut dich an. Dann küsst er dich, diesmal ohne Eile, mitten im Licht.<br><span class="mute">Du hast ${fmt(x)} von 50 Punkten. ${x>=50?'Volle Punktzahl.':'Für alle 50: Unten zurücksetzen und noch einmal ohne Lösungen versuchen.'}</span></div>`:'';
+  $('#nav').innerHTML=`<a href="#prolog">Prolog</a><a href="#grimoire">Grimoire</a>`+QS.map(q=>`<a href="#q${q.n}" class="${qDone(q)?'done':''} ${!S.all&&q.n===S.cur?'cur':''}" title="${q.t}">${ROM[q.n]} · ${q.t}</a>`).join('')+`<a href="#training">Werkstatt</a>`;
 }
-function render(){renderQuests();renderTop()}
+function render(){renderQuests();renderTop();const c=document.querySelector('nav.qnav a.cur'),n=$('#nav');if(c)n.scrollLeft=c.offsetLeft-n.clientWidth/2+c.offsetWidth/2}
 
 /* ---------- rose ---------- */
 function rose(lit,f){
@@ -607,7 +635,7 @@ function checkBlk(key){
     if(ok){const full=s.k==='sel'&&(S.tries[id]||0)>0?s.xp/2:s.xp;S.done[id]=award(id,full);delete S.bad[id]}
     else{allOk=false;S.bad[id]=true;S.tries[id]=(S.tries[id]||0)+1;if(msg&&!out.some(o=>o[1]===msg))out.push([0,msg])}
   }
-  if(allOk){const q=QS.find(q=>q.n===QOF[Object.keys(it.slots)[0]]);out.unshift([1,S.rev[q.n]?'Richtig! (Lösung war enthüllt, darum keine Rosenblätter.)':'Richtig!'])}
+  if(allOk){const q=QS.find(q=>q.n===QOF[Object.keys(it.slots)[0]]);out.unshift([1,S.rev[q.n]?'Richtig! (Die Lösung war schon offen, darum keine Punkte.)':'Richtig!'])}
   else out.unshift([0,'Die rot umrandeten Felder stimmen noch nicht.']);
   S.fb[key]=out;
 }
@@ -616,7 +644,7 @@ function checkPts(){
   for(const [t,s] of DATA){const i=S.pts.findIndex(([a,b],j)=>!used.has(j)&&Math.abs(a-t)<=.2&&Math.abs(b-s)<=.2);if(i>=0){hit++;used.add(i)}}
   const extra=S.pts.filter(([a,b],j)=>!used.has(j)&&!(a<.2&&b<.2)).length;
   if(hit===6&&extra===0){S.done.q7pts=award('q7pts',2);S.fb.q7pts=[[1,'Alle sechs Punkte sitzen. Jetzt die Gerade!']];S.lineTouched=true}
-  else{S.tries.q7pts=(S.tries.q7pts||0)+1;S.fb.q7pts=[[0,`${hit} von 6 Punkten sitzen richtig.${extra?` ${extra} Kreuz${extra>1?'e passen':' passt'} zu keinem Messwert.`:''} Tipp: Die Werte stehen in der Tabelle bei 7a.`]]}
+  else{S.tries.q7pts=(S.tries.q7pts||0)+1;S.fb.q7pts=[[0,`${hit} von 6 Punkten sitzen richtig.${extra?` ${extra} Kreuz${extra>1?'e passen':' passt'} zu keinem Messwert.`:''} Tipp: Die Werte stehen in der Tabelle bei a).`]]}
 }
 function checkLine(){
   const v=S.slope;
@@ -699,7 +727,10 @@ $('#trchk').addEventListener('click',chkTr);
 $('#trin').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();chkTr()}});
 
 /* ---------- boot ---------- */
-function start(d){load(d);render();newTr()}
+function route(){const m=location.hash.match(/^#q([1-9])$/);if(!m)return;const n=Number(m[1]);if(!S.all&&S.cur!==n){S.cur=n;save();render()}const el=document.getElementById('q'+n);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+addEventListener('hashchange',route);
+$('#allbtn').addEventListener('click',()=>{S.all=!S.all;save();render()});
+function start(d){load(d);render();newTr();route()}
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
