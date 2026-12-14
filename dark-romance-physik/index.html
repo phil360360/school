@@ -113,6 +113,9 @@ details.ex>div{max-width:75ch}
 details.ex ul,details.ex ol{padding-left:22px}
 .exs{font-style:italic;color:var(--mute);font-family:"Cormorant Garamond",serif;font-size:20px;line-height:1.4}
 .pause{margin-top:12px;color:var(--silver);border:1px dashed var(--silver);border-radius:12px;padding:10px 14px;max-width:75ch}
+.namebox{border:1px solid var(--rose);border-radius:14px;padding:14px 16px;background:#2a0c18;margin:0 0 .8em}
+.namebox label{display:block;font-weight:600;margin-bottom:8px;color:#fff}
+.namebox input{flex:1;min-width:160px}
 .pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:24px}
 nav.qnav a.cur{outline:2px solid var(--silver);color:#fff}
 .letter{margin-top:16px;background:linear-gradient(135deg,#3a0f22,#22091a);border:1px solid var(--rose);border-radius:16px;padding:18px 22px;font-family:"Cormorant Garamond",serif;font-size:22px;font-style:italic;line-height:1.35;max-width:75ch}
@@ -148,7 +151,7 @@ footer{border-top:1px solid var(--line)}
     <p class="sub">Eine Geschichte in neun Kapiteln, zum Üben für die Physik-Schulaufgabe: Messen, sinnvolle Ziffern, Geschwindigkeit</p>
     <p>Du kommst im November nach Nachtrose, als neue Schreiberin der Bibliothek. Niemand hat dich gewarnt. Das Schloss hat keine Spiegel, die Uhren stehen still, und der Erbe <b>Lucian</b> verlässt seine Gemächer nur nach Sonnenuntergang. Man sagt, er sei kalt. Man sagt, er sei verflucht.</p>
     <p>Im Nordturm steht unter einer Glasglocke eine schwarze Rose, die jedes Jahr Blätter verliert. Fällt das letzte, ist Lucian für immer verloren. In der verbotenen Abteilung der Bibliothek findest du einen Satz in verblasster Tinte: <i>„Nur wer misst, was andere bloß schätzen, kann den Fluch brechen.“</i></p>
-    <p>Du bist <b>Miriam</b>. Du bist nicht gekommen, um gerettet zu werden. Du bist gekommen, um zu messen.</p>
+    <div id="who"></div>
     <div class="meter">
       <div class="row"><span><span class="big" id="xpnum">0</span> <span class="mute">von 50 Punkten</span></span><span class="rank" id="rank">Die Rose schläft</span></div>
       <div class="bar" style="margin-top:10px"><div class="fill" id="xpbar" style="width:0"></div></div>
@@ -167,7 +170,7 @@ footer{border-top:1px solid var(--line)}
 <section class="band alt">
   <div class="wrap">
     <h2>Ein Brief unter deiner Tür</h2>
-    <p class="story" style="font-size:19px">Miriam, wenn du schon bleibst, dann halte dich an die Regeln dieses Hauses. L.</p>
+    <p class="story" style="font-size:19px"><span class="nm">Schreiberin</span>, wenn du schon bleibst, dann halte dich an die Regeln dieses Hauses. L.</p>
     <ol class="rules">
       <li><b>Ein Kapitel nach dem anderen.</b> Die Nacht ist lang genug.</li>
       <li><b>Lies zuerst das Grimoire.</b> Du darfst jederzeit nachschlagen.</li>
@@ -374,7 +377,7 @@ const QS=[
   {k:'cloze',id:'b5',tpl:'<div class="seals">'+['0,00031 m','50,00 m²','2,7 · 10⁵ km','4,0007 kg'].map((v,i)=>`<div class="seal-c"><div class="wax">${v}</div>Ziffern: {q5${'abcd'[i]}}</div>`).join('')+'</div>',slots:{q5a:NUM(2,1,{w:3}),q5b:NUM(4,1,{w:3}),q5c:NUM(2,1,{w:3}),q5d:NUM(5,1,{w:3})}}]}],
  hint:'Nullen vorne zählen nie. Nullen hinten nach dem Komma und Nullen zwischen anderen Ziffern zählen. Die Zehnerpotenz und die Einheit zählen nicht mit.',
  sol:'0,00031 m → 2 · 50,00 m² → 4 · 2,7 · 10⁵ km → 2 · 4,0007 kg → 5',
- letter:'In den Briefen stehen Dinge, die er niemandem sagt. „Ich träume von Wärme. Seit du hier bist, träume ich von deinen Händen.“ Und ganz unten, fast unleserlich: „Halt dich von mir fern. Ich weiß nicht, was der Fluch aus mir macht, wenn ich jemanden zu sehr will.“ Du schreibst die ganze Nacht an deiner Antwort. „Fernhalten“ kommt darin nicht vor.',
+ letter:'In den Briefen stehen Dinge, die er niemandem sagt. „Ich träume von Wärme. Seit du hier bist, träume ich von deinen Händen.“ Und ganz unten, fast unleserlich: „Halt dich von mir fern, @@N. Ich weiß nicht, was der Fluch aus mir macht, wenn ich jemanden zu sehr will.“ Du schreibst die ganze Nacht an deiner Antwort. „Fernhalten“ kommt darin nicht vor.',
  pause:'Zeit für eine Pause. Geh ans Fenster, streck dich, trink etwas. Die Briefe laufen nicht weg.'},
 {n:6,t:'Vollmond',xp:6,
  story:'Bei Vollmond verwandelt sich alles auf Nachtrose. Schatten werden zu Raben, Spiegel zu Fenstern, und auch die Einheiten nehmen andere Gestalt an. Lucian hat dich gebeten, in dieser Nacht nicht allein durch die Gänge zu gehen, weil der Mond auch ihn verändert. Du gehst trotzdem. Hinter dir hörst du seine Schritte, dann seinen Atem, schneller als sonst. Verwandle jede Größe in die Einheit dahinter und achte auf die sinnvollen Ziffern.',
@@ -410,7 +413,7 @@ const QS=[
    slots:{q8a:NUM(72,.5,{w:4}),q8b:NUM(3.5,.5,{w:4}),q8c:SEL(['die Strecke s','die Zeit t','die Geschwindigkeit v'],1,.5),q8d:SEL(['t = v : s','t = s · v','t = s : v'],2,1),q8e:NUM(.049,1.5,{tol:.0005,sig:2,w:6,wm:'Noch nicht. Rechne 3,5 : 72.'}),q8f:NUM(2.9,1,{tol:.05,sig:2,w:5,wm:'Noch nicht. Nimm dein Ergebnis in h mal 60.'}),q8g:SEL(['Ja, knapp','Nein, zu spät'],0,.5)}}]}],
  hint:'t = s : v = 3,5 km : 72 km/h. Das Ergebnis ist in Stunden. Für Minuten mal 60.',
  sol:'Gegeben: v = 72 km/h, s = 3,5 km. Gesucht: t. t = s : v = 3,5 km : 72 km/h ≈ 0,049 h ≈ 2,9 min (≈ 1,8 · 10² s). Das sind weniger als 4 Minuten: Er schafft es.',
- letter:'Die Kutsche erreicht die Gruft mit einer Minute Vorsprung. Im Schatten des Tors zieht er dich an sich und küsst dich, kurz und verzweifelt, als wäre es das letzte Mal. Dann drückt er dir eine dunkelrote Rose in die Hand. „Für die, die die Zeit berechnet hat.“ Das Tor fällt zu. Deine Lippen sind kalt, und dein Herz rast.'},
+ letter:'Die Kutsche erreicht die Gruft mit einer Minute Vorsprung. Im Schatten des Tors zieht er dich an sich und küsst dich, kurz und verzweifelt, als wäre es das letzte Mal. Dann drückt er dir eine dunkelrote Rose in die Hand. „Für dich, @@N. Für die, die die Zeit berechnet hat.“ Das Tor fällt zu. Deine Lippen sind kalt, und dein Herz rast.'},
 {n:9,t:'Die Antwort',xp:5.5,
  story:'Den ganzen Tag denkst du an nichts anderes. Am Abend schickt Lucian seine Antwort mit Nocturn, seinem Rappen. Das Pferd trabt konstant mit 14,5 km/h durch den Nebel, und der Ritt von der Gruft zu deinem Turm dauert 7,5 min. Du stehst am Fenster und rechnest, wie weit er kommt. Dann musst du nicht zählen, wie sehr du wartest.',
  exT:'Lucian erklärt dir die Falle mit den Einheiten',ex:'<p class="exs">Unter dem Siegel seines Briefs steht noch eine Zeile, mit einer kleinen Zeichnung von dir am Fenster: „Und vergiss nicht, die Minuten zu verwandeln, Liebste. Sonst rennt mein Pferd in sieben Minuten über hundert Kilometer.“</p><p><b>Die Falle:</b> v ist in <b>km/h</b> angegeben, t aber in <b>min</b>. Das passt nicht zusammen. Rechnest du einfach 14,5 · 7,5, kommen 108,75 km heraus. Kein Pferd schafft das in ein paar Minuten.</p><p><b>So entschärfst du sie:</b> Erst die Minuten in Stunden verwandeln: 7,5 min : 60 = 0,125 h. Dann <b>s = v · t</b> rechnen.</p><p><b>Immer die Probe machen:</b> Ist das Ergebnis realistisch? Ein trabendes Pferd schafft in sieben Minuten knapp zwei Kilometer.</p>',
@@ -498,7 +501,7 @@ function renderQuests(){
     ${q.blocks.map(b=>`<div class="blk"><p class="task"><span class="op">${b.h}</span> ${b.p}</p>${b.items.map(itemHtml).join('')}</div>`).join('')}
     <details data-k="h${q.n}" ${S.open['h'+q.n]?'open':''}><summary>Das Flüstern der Bibliothek (Hinweis)</summary><div>${q.hint}</div></details>
     <details class="sol" data-k="s${q.n}" data-q="${q.n}" ${S.open['s'+q.n]?'open':''}><summary>Lösung enthüllen${done?'':' (offene Felder bringen danach keine Punkte mehr)'}</summary><div>${q.sol}</div></details>
-    ${done?`<div class="letter"><span class="seal"></span>${q.letter}</div>${q.pause?`<p class="pause">${q.pause}</p>`:''}`:`<p class="locked">Löse alle Aufgaben dieses Kapitels, dann erfährst du, wie die Nacht endet.</p>`}
+    ${done?`<div class="letter"><span class="seal"></span>${q.letter.replace(/@@N/g,esc(NAME()))}</div>${q.pause?`<p class="pause">${q.pause}</p>`:''}`:`<p class="locked">Löse alle Aufgaben dieses Kapitels, dann erfährst du, wie die Nacht endet.</p>`}
     ${S.all?'':`<div class="pager">${q.n>1?`<a href="#q${q.n-1}"><button type="button" class="ghost" tabindex="-1">Kapitel ${ROM[q.n-1]}</button></a>`:'<span></span>'}${q.n<9?`<a href="#q${q.n+1}"><button type="button" class="${done?'':'ghost'}" tabindex="-1">Weiter zu Kapitel ${ROM[q.n+1]}</button></a>`:''}</div>`}
     </article>`;
   }).join('');
@@ -513,7 +516,7 @@ function renderTop(){
   $('#rank').textContent=x>=50?'Der Fluch ist gebrochen':x>=40?'Die Rose blüht':x>=25?'Die Rose erwacht':x>0?'Die Rose regt sich':'Die Rose schläft';
   $('#rosebox').innerHTML=rose(Math.floor(x/5+1e-9),x/50);
   const all=QS.every(qDone);
-  $('#final').innerHTML=all?`<div class="final"><b>Epilog.</b> In der letzten Nacht blüht die Rose ganz auf. Als die Sonne aufgeht, tritt Lucian ins Licht, zum ersten Mal seit hundert Jahren, und es verbrennt ihn nicht. „So also sieht sie aus“, sagt er. Aber er schaut nicht in die Sonne. Er schaut dich an. Dann küsst er dich, diesmal ohne Eile, mitten im Licht.<br><span class="mute">Du hast ${fmt(x)} von 50 Punkten. ${x>=50?'Volle Punktzahl.':'Für alle 50: Unten zurücksetzen und noch einmal ohne Lösungen versuchen.'}</span></div>`:'';
+  $('#final').innerHTML=all?`<div class="final"><b>Epilog.</b> In der letzten Nacht blüht die Rose ganz auf. Als die Sonne aufgeht, tritt Lucian ins Licht, zum ersten Mal seit hundert Jahren, und es verbrennt ihn nicht. „So also sieht sie aus“, sagt er. Aber er schaut nicht in die Sonne. Er schaut dich an. „@@N“, sagt er nur. Dann küsst er dich, diesmal ohne Eile, mitten im Licht.<br><span class="mute">Du hast ${fmt(x)} von 50 Punkten. ${x>=50?'Volle Punktzahl.':'Für alle 50: Unten zurücksetzen und noch einmal ohne Lösungen versuchen.'}</span></div>`:''.replace(/@@N/g,esc(NAME()));
   $('#nav').innerHTML=`<a href="#prolog">Prolog</a><a href="#grimoire">Grimoire</a>`+QS.map(q=>`<a href="#q${q.n}" class="${qDone(q)?'done':''} ${!S.all&&q.n===S.cur?'cur':''}" title="${q.t}">${ROM[q.n]} · ${q.t}</a>`).join('')+`<a href="#training">Werkstatt</a>`;
 }
 function render(){renderQuests();renderTop();const c=document.querySelector('nav.qnav a.cur'),n=$('#nav');if(c)n.scrollLeft=c.offsetLeft-n.clientWidth/2+c.offsetWidth/2}
@@ -726,11 +729,28 @@ $('#trn').addEventListener('change',newTr);
 $('#trchk').addEventListener('click',chkTr);
 $('#trin').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();chkTr()}});
 
+/* ---------- name ---------- */
+const NKEY='nachtrose-name';
+let myName='';try{myName=localStorage.getItem(NKEY)||''}catch(e){}
+function NAME(){return myName||'Schreiberin'}
+function renderName(){
+  const w=$('#who');
+  if(myName&&!w.dataset.edit){
+    w.innerHTML='<p>Du bist <b class="nm"></b>. Du bist nicht gekommen, um gerettet zu werden. Du bist gekommen, um zu messen. <button type="button" class="ghost" id="nmEdit" style="min-height:36px;padding:4px 12px;font-size:14px">Name ändern</button></p>';
+  }else{
+    w.innerHTML='<form id="nmForm" class="namebox"><label for="nmIn">Bevor du eintrittst: Wie heißt du?</label><div class="btns"><input id="nmIn" maxlength="30" autocomplete="given-name" placeholder="Dein Vorname"><button type="submit">Das bin ich</button></div><p class="mute small" style="margin:6px 0 0">Dein Name bleibt nur auf diesem Gerät.</p></form>';
+    $('#nmIn').value=myName;
+  }
+  document.querySelectorAll('.nm').forEach(e=>e.textContent=NAME());
+}
+$('#who').addEventListener('submit',e=>{e.preventDefault();const v=$('#nmIn').value.trim().slice(0,30);myName=v;try{v?localStorage.setItem(NKEY,v):localStorage.removeItem(NKEY)}catch(err){}delete $('#who').dataset.edit;renderName();render()});
+$('#who').addEventListener('click',e=>{if(e.target.id==='nmEdit'){$('#who').dataset.edit='1';renderName();$('#nmIn').focus()}});
+
 /* ---------- boot ---------- */
 function route(){const m=location.hash.match(/^#q([1-9])$/);if(!m)return;const n=Number(m[1]);if(!S.all&&S.cur!==n){S.cur=n;save();render()}const el=document.getElementById('q'+n);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
 addEventListener('hashchange',route);
 $('#allbtn').addEventListener('click',()=>{S.all=!S.all;save();render()});
-function start(d){load(d);render();newTr();route()}
+function start(d){load(d);renderName();render();newTr();route()}
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
