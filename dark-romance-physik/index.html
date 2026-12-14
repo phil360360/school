@@ -116,6 +116,32 @@ details.ex ul,details.ex ol{padding-left:22px}
 .namebox{border:1px solid var(--rose);border-radius:14px;padding:14px 16px;background:#2a0c18;margin:0 0 .8em}
 .namebox label{display:block;font-weight:600;margin-bottom:8px;color:#fff}
 .namebox input{flex:1;min-width:160px}
+#roseOv{position:fixed;z-index:50;top:0;left:50%;width:min(300px,80vw);transform:translate(-50%,-120%);transition:transform .6s cubic-bezier(.2,1.25,.4,1);background:linear-gradient(#2c0c1a,#160810);border:1px solid var(--rose);border-top:0;border-radius:0 0 28px 28px;padding:4px 18px 16px;text-align:center;box-shadow:0 24px 60px #000c;cursor:pointer}
+#roseOv.show{transform:translate(-50%,0)}
+#roseOv::before{content:"";position:absolute;left:50%;top:-40px;width:2px;height:40px;background:var(--silver);opacity:.5}
+#roseOv svg{width:100%;max-width:210px;height:auto;display:block;margin:0 auto}
+.ovt{font-family:"Cormorant Garamond",serif;font-size:28px;font-weight:700;color:#fff;line-height:1.1}
+.ovt b{color:var(--rose)}
+.ovm{font-style:italic;color:var(--mute);font-size:15px;line-height:1.35;margin-top:4px}
+.lp{transition:opacity 1.3s ease}
+.lp.bloom{transform-box:fill-box;transform-origin:50% 100%;animation:bloom 1.3s ease}
+@keyframes bloom{0%{transform:scale(.8)}55%{transform:scale(1.12)}100%{transform:scale(1)}}
+.gl,.lc{transition:opacity 1.3s ease}
+#miniRose{position:fixed;z-index:40;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:6px;padding:4px 14px 4px 4px;border-radius:999px;background:#1c0912f0;border:1px solid var(--rose);color:#fff;font-weight:600;transition:opacity .3s,transform .3s;box-shadow:0 8px 24px #0009}
+#miniRose:hover{background:#2c0c1a}
+#miniRose .mr svg{width:50px;height:50px;display:block}
+#miniRose.off{opacity:0;transform:translateY(24px);pointer-events:none}
+#miniRose.pulse{animation:pulse .8s ease}
+@keyframes pulse{0%,100%{transform:scale(1)}40%{transform:scale(1.15)}}
+.fx-ok{animation:okpop .7s ease}
+@keyframes okpop{0%{transform:scale(1)}35%{transform:scale(1.1);box-shadow:0 0 0 7px #a6e3c655}100%{transform:scale(1);box-shadow:0 0 0 0 #a6e3c600}}
+.fx-bad{animation:shake .45s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.plus{position:fixed;z-index:60;font:700 30px "Cormorant Garamond",serif;color:#ff8aa5;pointer-events:none;animation:up 1.35s ease-out forwards}
+@keyframes up{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-70px);opacity:0}}
+.pet{position:fixed;z-index:60;width:12px;height:16px;border-radius:80% 0 80% 0;background:linear-gradient(135deg,#ff6d8f,#8d0f30);pointer-events:none;animation:fly 1.2s ease-out forwards}
+@keyframes fly{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx),calc(var(--dy) + 80px)) rotate(var(--r));opacity:0}}
+@media(max-width:600px){#roseOv svg{max-width:140px}#roseOv{width:min(250px,72vw)}.ovt{font-size:24px}#miniRose .mr svg{width:40px;height:40px}#miniRose{padding-right:10px}}
 .pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:24px}
 nav.qnav a.cur{outline:2px solid var(--silver);color:#fff}
 .letter{margin-top:16px;background:linear-gradient(135deg,#3a0f22,#22091a);border:1px solid var(--rose);border-radius:16px;padding:18px 22px;font-family:"Cormorant Garamond",serif;font-size:22px;font-style:italic;line-height:1.35;max-width:75ch}
@@ -164,6 +190,9 @@ footer{border-top:1px solid var(--line)}
   </div>
   <div class="rosebox" id="rosebox" aria-label="Die schwarze Rose unter der Glasglocke"></div>
 </header>
+
+<div id="roseOv" role="status" aria-live="polite" title="Antippen zum Schließen"></div>
+<button type="button" id="miniRose" class="off" aria-label="Die Rose ansehen"><span class="mr"></span><span class="ml">0 / 50</span></button>
 
 <nav class="qnav" aria-label="Abschnitte"><div class="scroll" id="nav"></div></nav>
 
@@ -262,7 +291,7 @@ footer{border-top:1px solid var(--line)}
 <footer class="band">
   <div class="wrap btns" style="justify-content:space-between">
     <span class="mute small">Dein Fortschritt wird in diesem Browser gespeichert.</span>
-    <span id="resetbox"><button type="button" class="ghost" id="reset">Von vorn beginnen</button></span>
+    <span class="btns"><button type="button" class="ghost" id="fxbtn">Rosen-Animation: an</button><span id="resetbox"><button type="button" class="ghost" id="reset">Von vorn beginnen</button></span></span>
   </div>
 </footer>
 
@@ -467,27 +496,27 @@ function itemHtml(it){
     const all=Object.keys(it.slots).every(id=>id in S.done);
     return `<div class="cloze">${it.tpl.replace(/\{(\w+)\}/g,(m,id)=>slotHtml(id))}</div>
     ${all?'':`<div class="btns" style="margin-top:8px"><button type="button" data-act="check" data-blk="${it.id}">Prüfen</button></div>`}
-    <div class="fb" aria-live="polite">${fbHtml(it.id)}</div>`;
+    <div class="fb" id="fb-${it.id}" aria-live="polite">${fbHtml(it.id)}</div>`;
   }
   if(it.k==='mc'){
     const d=it.id in S.done,bad=S.mcbad[it.id]||[];
-    return `<div class="mcq">${it.q}</div><div class="mc">${it.o.map((o,i)=>`<button type="button" data-act="mc" data-id="${it.id}" data-i="${i}" class="${d&&i===it.ok?'ok':bad.includes(i)?'bad':''}" ${d||bad.includes(i)?'disabled':''}>${o}</button>`).join('')}</div><div class="fb">${fbHtml(it.id)}</div>`;
+    return `<div class="mcq">${it.q}</div><div class="mc">${it.o.map((o,i)=>`<button type="button" data-act="mc" data-id="${it.id}" data-i="${i}" class="${d&&i===it.ok?'ok':bad.includes(i)?'bad':''}" ${d||bad.includes(i)?'disabled':''}>${o}</button>`).join('')}</div><div class="fb" id="fb-${it.id}" aria-live="polite">${fbHtml(it.id)}</div>`;
   }
   if(it.k==='self'){
     const d=it.id in S.done;
     return `<div class="mcq">${it.q}</div><textarea id="in-${it.id}" data-id="${it.id}" ${d?'disabled':''} aria-label="Deine Antwort">${esc(S.inp[it.id]??'')}</textarea>
     ${S.shown[it.id]?`<div class="model"><b>Musterlösung:</b><br>${it.model}</div>`:''}
-    ${d?`<div class="fb"><div class="ok">✓ Selbst bewertet: ${fmt(S.done[it.id])} von ${fmt(it.xp)} Punkten</div></div>`:
+    ${d?`<div class="fb" id="fb-${it.id}"><div class="ok">✓ Selbst bewertet: ${fmt(S.done[it.id])} von ${fmt(it.xp)} Punkten</div></div>`:
       S.shown[it.id]?`<div class="mcq">Wie gut passt deine Antwort?</div><div class="btns"><button type="button" data-act="self" data-id="${it.id}" data-f="1">Hatte ich alles</button><button type="button" class="ghost" data-act="self" data-id="${it.id}" data-f=".5">Teilweise</button><button type="button" class="ghost" data-act="self" data-id="${it.id}" data-f="0">Noch nicht</button></div>`:
       `<div class="btns" style="margin-top:8px"><button type="button" data-act="show" data-id="${it.id}">Mit Musterlösung vergleichen</button></div>`}`;
   }
   if(it.k==='pts'){
     const d=it.id in S.done;
-    return `<div id="tsbox"></div><div class="btns">${d?'':`<button type="button" data-act="pts">Punkte prüfen</button><button type="button" class="ghost" data-act="undo">Letztes Kreuz löschen</button>`}<span class="mute small" id="tsinfo"></span></div><div class="fb">${fbHtml(it.id)}</div>`;
+    return `<div id="tsbox"></div><div class="btns">${d?'':`<button type="button" data-act="pts">Punkte prüfen</button><button type="button" class="ghost" data-act="undo">Letztes Kreuz löschen</button>`}<span class="mute small" id="tsinfo"></span></div><div class="fb" id="fb-${it.id}" aria-live="polite">${fbHtml(it.id)}</div>`;
   }
   if(it.k==='line'){
     const d=it.id in S.done;
-    return `<div class="mcq" style="margin-top:16px">Ausgleichsgerade durch den Ursprung</div><div class="rangebox"><label for="in-slope" class="small mute">Steigung</label><input type="range" id="in-slope" min="0.3" max="1.2" step="0.01" value="${S.slope}" ${d?'disabled':''}>${d?'':`<button type="button" data-act="line">Gerade prüfen</button>`}</div><div class="fb">${fbHtml(it.id)}</div>`;
+    return `<div class="mcq" style="margin-top:16px">Ausgleichsgerade durch den Ursprung</div><div class="rangebox"><label for="in-slope" class="small mute">Steigung</label><input type="range" id="in-slope" min="0.3" max="1.2" step="0.01" value="${S.slope}" ${d?'disabled':''}>${d?'':`<button type="button" data-act="line">Gerade prüfen</button>`}</div><div class="fb" id="fb-${it.id}" aria-live="polite">${fbHtml(it.id)}</div>`;
   }
   return '';
 }
@@ -514,43 +543,53 @@ function renderTop(){
   $('#xpnum').textContent=fmt(x);
   $('#xpbar').style.width=Math.min(100,x/50*100)+'%';
   $('#rank').textContent=x>=50?'Der Fluch ist gebrochen':x>=40?'Die Rose blüht':x>=25?'Die Rose erwacht':x>0?'Die Rose regt sich':'Die Rose schläft';
-  $('#rosebox').innerHTML=rose(Math.floor(x/5+1e-9),x/50);
+  $('#rosebox').innerHTML=rose(x);
+  const mr=$('#miniRose');if(mr){mr.querySelector('.mr').innerHTML=roseHead(x,'m');mr.querySelector('.ml').textContent=fmt(x)+' / 50'}
   const all=QS.every(qDone);
-  $('#final').innerHTML=all?`<div class="final"><b>Epilog.</b> In der letzten Nacht blüht die Rose ganz auf. Als die Sonne aufgeht, tritt Lucian ins Licht, zum ersten Mal seit hundert Jahren, und es verbrennt ihn nicht. „So also sieht sie aus“, sagt er. Aber er schaut nicht in die Sonne. Er schaut dich an. „@@N“, sagt er nur. Dann küsst er dich, diesmal ohne Eile, mitten im Licht.<br><span class="mute">Du hast ${fmt(x)} von 50 Punkten. ${x>=50?'Volle Punktzahl.':'Für alle 50: Unten zurücksetzen und noch einmal ohne Lösungen versuchen.'}</span></div>`:''.replace(/@@N/g,esc(NAME()));
+  $('#final').innerHTML=(all?`<div class="final"><b>Epilog.</b> In der letzten Nacht blüht die Rose ganz auf. Als die Sonne aufgeht, tritt Lucian ins Licht, zum ersten Mal seit hundert Jahren, und es verbrennt ihn nicht. „So also sieht sie aus“, sagt er. Aber er schaut nicht in die Sonne. Er schaut dich an. „@@N“, sagt er nur. Dann küsst er dich, diesmal ohne Eile, mitten im Licht.<br><span class="mute">Du hast ${fmt(x)} von 50 Punkten. ${x>=50?'Volle Punktzahl.':'Für alle 50: Unten zurücksetzen und noch einmal ohne Lösungen versuchen.'}</span></div>`:'').replace(/@@N/g,esc(NAME()));
   $('#nav').innerHTML=`<a href="#prolog">Prolog</a><a href="#grimoire">Grimoire</a>`+QS.map(q=>`<a href="#q${q.n}" class="${qDone(q)?'done':''} ${!S.all&&q.n===S.cur?'cur':''}" title="${q.t}">${ROM[q.n]} · ${q.t}</a>`).join('')+`<a href="#training">Werkstatt</a>`;
 }
 function render(){renderQuests();renderTop();const c=document.querySelector('nav.qnav a.cur'),n=$('#nav');if(c)n.scrollLeft=c.offsetLeft-n.clientWidth/2+c.offsetWidth/2}
 
 /* ---------- rose ---------- */
-function rose(lit,f){
-  const petal='M0 0 C-40 -12 -56 -70 -16 -96 Q0 -104 16 -96 C56 -70 40 -12 0 0Z';
-  const P=[];
-  for(let i=0;i<5;i++)P.push({r:i*72,s:1});
-  for(let i=0;i<5;i++)P.push({r:36+i*72,s:.7});
-  const order=[0,5,2,7,4,9,1,6,3,8];
-  const on=new Set(order.slice(0,lit));
+const PETAL='M0 0 C-40 -12 -56 -70 -16 -96 Q0 -104 16 -96 C56 -70 40 -12 0 0Z';
+const PP=[0,1,2,3,4].map(i=>({r:i*72,s:1})).concat([0,1,2,3,4].map(i=>({r:36+i*72,s:.7})));
+const ORD=[5,0,7,2,9,4,6,1,8,3];
+const litOp=(x,o)=>Math.max(0,Math.min(1,x/5-o));
+const rdefs=p=>`<radialGradient id="${p}pet" cx=".5" cy=".9" r="1"><stop offset="0" stop-color="#5c0a22"/><stop offset=".6" stop-color="#c8204c"/><stop offset="1" stop-color="#ff6d8f"/></radialGradient>
+   <radialGradient id="${p}dead" cx=".5" cy=".9" r="1"><stop offset="0" stop-color="#1c1216"/><stop offset="1" stop-color="#3d2b33"/></radialGradient>
+   <radialGradient id="${p}glow"><stop offset="0" stop-color="#ec4a6e" stop-opacity=".55"/><stop offset="1" stop-color="#ec4a6e" stop-opacity="0"/></radialGradient>`;
+const BUD='M-12 2 C-12 -14 10 -16 12 -2 C13 8 0 12 -4 4 C-7 -2 2 -6 4 -1';
+const STEM=`<path d="M200 420 C196 370 210 320 200 250" stroke="#2c4434" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M202 352 C226 334 252 336 262 346 C244 362 220 364 202 352Z" fill="#35553f"/><path d="M202 352 C226 344 246 344 262 346" stroke="#1f3327" stroke-width="2" fill="none"/>
+  <path d="M199 314 C176 296 150 298 140 308 C158 324 182 326 199 314Z" fill="#2f4c38"/>
+  <path d="M203 380 l9 -6 -2 9Z M198 290 l-9 -5 2 9Z" fill="#2c4434"/>`;
+function headG(x,p){
+  return `<circle class="gl" cx="200" cy="215" r="150" fill="url(#${p}glow)" style="opacity:${.15+.85*Math.min(1,x/50)}"/>${STEM}
+  <g transform="translate(200 218)">
+   ${PP.map((q,i)=>{const o=ORD.indexOf(i);return `<g transform="rotate(${q.r}) scale(${q.s})"><path d="${PETAL}" fill="url(#${p}dead)" stroke="#56404a" stroke-width="1.2"/><path class="lp" data-o="${o}" d="${PETAL}" fill="url(#${p}pet)" stroke="#ff8aa5" stroke-width="1.2" style="opacity:${litOp(x,o)}"/></g>`}).join('')}
+   <circle r="22" fill="#2a1a20"/><path d="${BUD}" stroke="#56404a" stroke-width="2.4" fill="none"/>
+   <g class="lc" style="opacity:${x>=50?1:0}"><circle r="22" fill="#a8173f"/><path d="${BUD}" stroke="#ff8aa5" stroke-width="2.4" fill="none"/></g>
+  </g>`;
+}
+function roseHead(x,p){return `<svg viewBox="62 62 276 300" aria-hidden="true"><defs>${rdefs(p)}</defs>${headG(x,p)}</svg>`}
+function setRose(root,x){
+  root.querySelectorAll('.lp').forEach(e=>{const n=litOp(x,Number(e.dataset.o)),o=parseFloat(e.style.opacity)||0;if(n>o+.01){e.classList.remove('bloom');void e.getBBox;e.classList.add('bloom')}e.style.opacity=n});
+  root.querySelectorAll('.lc').forEach(e=>e.style.opacity=x>=50?1:0);
+  root.querySelectorAll('.gl').forEach(e=>e.style.opacity=.15+.85*Math.min(1,x/50));
+}
+function rose(x){
+  const lit=Math.floor(x/5+1e-9);
   const stars=[[40,50],[90,110],[330,60],[370,140],[300,30],[60,190],[355,250],[24,300],[140,40],[250,80]];
   return `<svg viewBox="0 0 400 500" role="img" aria-label="Schwarze Rose unter einer Glasglocke, ${lit} von 10 Blüten erblüht">
-  <defs>
-   <radialGradient id="pet" cx=".5" cy=".9" r="1"><stop offset="0" stop-color="#5c0a22"/><stop offset=".6" stop-color="#c8204c"/><stop offset="1" stop-color="#ff6d8f"/></radialGradient>
-   <radialGradient id="dead" cx=".5" cy=".9" r="1"><stop offset="0" stop-color="#1c1216"/><stop offset="1" stop-color="#3d2b33"/></radialGradient>
-   <radialGradient id="glow"><stop offset="0" stop-color="#ec4a6e" stop-opacity=".55"/><stop offset="1" stop-color="#ec4a6e" stop-opacity="0"/></radialGradient>
+  <defs>${rdefs('h')}
    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".25" stop-color="#fff" stop-opacity=".04"/><stop offset=".8" stop-color="#fff" stop-opacity=".02"/><stop offset="1" stop-color="#fff" stop-opacity=".16"/></linearGradient>
    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1a26"/><stop offset="1" stop-color="#14070c"/></linearGradient>
   </defs>
   <circle cx="318" cy="92" r="40" fill="#efe6f0" opacity=".9"/><circle cx="302" cy="82" r="40" fill="#1c0912" opacity=".85"/>
-  ${stars.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%3?1.3:2}" fill="#f5e9ec" opacity=".7"/>`).join('')}
-  <circle cx="200" cy="215" r="${90+80*f}" fill="url(#glow)" opacity="${.15+f*.85}"/>
-  <path d="M200 420 C196 370 210 320 200 250" stroke="#2c4434" stroke-width="7" fill="none" stroke-linecap="round"/>
-  <path d="M202 352 C226 334 252 336 262 346 C244 362 220 364 202 352Z" fill="#35553f"/><path d="M202 352 C226 344 246 344 262 346" stroke="#1f3327" stroke-width="2" fill="none"/>
-  <path d="M199 314 C176 296 150 298 140 308 C158 324 182 326 199 314Z" fill="#2f4c38"/>
-  <path d="M203 380 l9 -6 -2 9Z M198 290 l-9 -5 2 9Z" fill="#2c4434"/>
-  ${(f<1?[[150,400,'-20'],[262,408,'35']]:[]).map(([x,y,r],i)=>i<10-lit?`<path d="${petal}" transform="translate(${x} ${y}) rotate(${r}) scale(.32)" fill="url(#dead)"/>`:'').join('')}
-  <g transform="translate(200 218)">
-   ${P.map((p,i)=>`<path d="${petal}" transform="rotate(${p.r}) scale(${p.s})" fill="url(#${on.has(i)?'pet':'dead'})" stroke="${on.has(i)?'#ff8aa5':'#56404a'}" stroke-width="1.2" style="transition:fill .6s"/>`).join('')}
-   <circle r="22" fill="${lit>=10?'#a8173f':'#2a1a20'}"/>
-   <path d="M-12 2 C-12 -14 10 -16 12 -2 C13 8 0 12 -4 4 C-7 -2 2 -6 4 -1" stroke="${lit>=10?'#ff8aa5':'#56404a'}" stroke-width="2.4" fill="none"/>
-  </g>
+  ${stars.map(([a,b],i)=>`<circle cx="${a}" cy="${b}" r="${i%3?1.3:2}" fill="#f5e9ec" opacity=".7"/>`).join('')}
+  ${(x<50?[[150,400,'-20'],[262,408,'35']]:[]).map(([a,b,r],i)=>i<10-lit?`<path d="${PETAL}" transform="translate(${a} ${b}) rotate(${r}) scale(.32)" fill="url(#hdead)"/>`:'').join('')}
+  ${headG(x,'h')}
   <ellipse cx="200" cy="452" rx="128" ry="22" fill="url(#wood)"/>
   <rect x="72" y="430" width="256" height="22" fill="#26101a"/>
   <ellipse cx="200" cy="430" rx="128" ry="18" fill="#3a1a26"/>
@@ -636,10 +675,10 @@ function checkBlk(key){
     if(id in S.done)continue;
     const [ok,msg]=evalSlot(id);const s=SL[id];
     if(ok){const full=s.k==='sel'&&(S.tries[id]||0)>0?s.xp/2:s.xp;S.done[id]=award(id,full);delete S.bad[id]}
-    else{allOk=false;S.bad[id]=true;S.tries[id]=(S.tries[id]||0)+1;if(msg&&!out.some(o=>o[1]===msg))out.push([0,msg])}
+    else{allOk=false;S.bad[id]=true;lastBad.push('#in-'+id);S.tries[id]=(S.tries[id]||0)+1;if(msg&&!out.some(o=>o[1]===msg))out.push([0,msg])}
   }
-  if(allOk){const q=QS.find(q=>q.n===QOF[Object.keys(it.slots)[0]]);out.unshift([1,S.rev[q.n]?'Richtig! (Die Lösung war schon offen, darum keine Punkte.)':'Richtig!'])}
-  else out.unshift([0,'Die rot umrandeten Felder stimmen noch nicht.']);
+  if(allOk){const q=QS.find(q=>q.n===QOF[Object.keys(it.slots)[0]]);out.unshift([1,S.rev[q.n]?'Richtig! (Die Lösung war schon offen, darum keine Punkte.)':'Richtig! '+pick(OKL)])}
+  else out.unshift([0,pick(BADL)+' Die rot umrandeten Felder stimmen noch nicht.']);
   S.fb[key]=out;
 }
 function checkPts(){
@@ -647,13 +686,56 @@ function checkPts(){
   for(const [t,s] of DATA){const i=S.pts.findIndex(([a,b],j)=>!used.has(j)&&Math.abs(a-t)<=.2&&Math.abs(b-s)<=.2);if(i>=0){hit++;used.add(i)}}
   const extra=S.pts.filter(([a,b],j)=>!used.has(j)&&!(a<.2&&b<.2)).length;
   if(hit===6&&extra===0){S.done.q7pts=award('q7pts',2);S.fb.q7pts=[[1,'Alle sechs Punkte sitzen. Jetzt die Gerade!']];S.lineTouched=true}
-  else{S.tries.q7pts=(S.tries.q7pts||0)+1;S.fb.q7pts=[[0,`${hit} von 6 Punkten sitzen richtig.${extra?` ${extra} Kreuz${extra>1?'e passen':' passt'} zu keinem Messwert.`:''} Tipp: Die Werte stehen in der Tabelle bei a).`]]}
+  else{S.tries.q7pts=(S.tries.q7pts||0)+1;lastBad.push('#tsbox');S.fb.q7pts=[[0,`${hit} von 6 Punkten sitzen richtig.${extra?` ${extra} Kreuz${extra>1?'e passen':' passt'} zu keinem Messwert.`:''} Tipp: Die Werte stehen in der Tabelle bei a).`]]}
 }
 function checkLine(){
   const v=S.slope;
   if(v>=.72&&v<=.78){S.done.q7line=award('q7line',1.5);S.fb.q7line=[[1,`Perfekt: Die Gerade hat die Steigung ${fmt(v)} m/s. Das ist die Geschwindigkeit der Gondel!`]]}
-  else S.fb.q7line=[[0,`Steigung ${fmt(v)}: Die Gerade läuft ${v<.72?'unter':'über'} den meisten Punkten. Dreh weiter.`]];
+  else{lastBad.push('#in-slope');S.fb.q7line=[[0,`Steigung ${fmt(v)}: Die Gerade läuft ${v<.72?'unter':'über'} den meisten Punkten. Dreh weiter.`]]}
 }
+
+/* ---------- effects ---------- */
+let FXON=true;try{FXON=localStorage.getItem('nachtrose-fx')!=='0'}catch(e){}
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+let lastBad=[],streak=0,ovT1,ovT2;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const OKL=['Lucian hebt eine Augenbraue. Beeindruckt.','Genau so.','Die Rose erzittert unter ihrer Glocke.','Irgendwo im Schloss schlägt ein Herz schneller.','Der Rabe krächzt zufrieden.','Morwen würde nicken.','Messerscharf.','Lucian lächelt. Fast.','Die Kerzen flackern heller.'];
+const BADL=['Fast. Atme durch und schau noch einmal hin.','Kein Fluch hängt an einem einzigen Fehler.','Lucian hat hundert Jahre gebraucht. Du schaffst das schneller.','Die Kerze flackert nur, sie geht nicht aus.','Vielleicht hilft das Flüstern der Bibliothek.','Noch nicht. Aber du bist näher dran, als du denkst.'];
+const ROSEL=['Ein Blütenblatt färbt sich rot.','Die Rose atmet.','Unter der Glocke wird es wärmer.','Lucian spürt es. Er weiß nur nicht, warum.','Der Fluch wird schwächer.'];
+function withFx(fn,anchor){
+  const before=xp(),doneB=new Set(Object.keys(S.done)),qB=QS.map(qDone);lastBad=[];
+  fn();save();render();
+  const newly=Object.keys(S.done).filter(k=>!doneB.has(k)),bad=lastBad.slice(),gain=xp()-before;
+  for(const id of newly){const el=document.getElementById('in-'+id)||document.querySelector(`[data-act=mc][data-id="${id}"].ok`)||document.getElementById('fb-'+id);if(el)fx(el,'fx-ok');const ex=document.getElementById('in-'+id+'e');if(ex)fx(ex,'fx-ok')}
+  for(const sel of bad){const el=document.querySelector(sel);if(el)fx(el,'fx-bad')}
+  if(bad.length)streak=0;else if(newly.length)streak++;
+  const anc=document.getElementById('fb-'+anchor);
+  if(gain>0){
+    if(anc){floatAt(anc,'+'+fmt(gain));burst(anc)}
+    const qn=QS.findIndex((q,i)=>!qB[i]&&qDone(q));
+    const msg=qn>=0?`Kapitel ${ROM[qn+1]} gelöst. Unten wartet, wie die Nacht weitergeht.`:streak>=3?`${streak} richtig in Folge! Lucian kann den Blick nicht von dir lassen.`:pick(ROSEL);
+    showRose(before,xp(),msg);
+    const mr=$('#miniRose');if(mr)fx(mr,'pulse');
+  }
+}
+function fx(el,c){el.classList.remove(c);void el.offsetWidth;el.classList.add(c);setTimeout(()=>el.classList.remove(c),900)}
+function floatAt(el,t){const r=el.getBoundingClientRect(),d=document.createElement('div');d.className='plus';d.textContent=t;d.style.left=(r.left+14)+'px';d.style.top=(r.top-6)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1400)}
+function burst(el){if(RM.matches)return;const r=el.getBoundingClientRect();for(let i=0;i<12;i++){const d=document.createElement('i'),a=Math.random()*Math.PI*2,k=40+Math.random()*70;d.className='pet';d.style.left=(r.left+40)+'px';d.style.top=(r.top+6)+'px';d.style.setProperty('--dx',Math.cos(a)*k+'px');d.style.setProperty('--dy',(Math.sin(a)*k-40)+'px');d.style.setProperty('--r',Math.round(Math.random()*540-270)+'deg');document.body.appendChild(d);setTimeout(()=>d.remove(),1300)}}
+function showRose(from,to,msg){
+  if(!FXON)return;
+  const ov=$('#roseOv');
+  ov.innerHTML=`<div class="ovr">${roseHead(from,'o')}</div><div class="ovt">${to>from?`<b>+${fmt(to-from)}</b> · `:''}${fmt(to)} von 50</div><div class="ovm">${esc(msg)}</div>`;
+  void ov.offsetWidth;ov.classList.add('show');
+  clearTimeout(ovT1);clearTimeout(ovT2);
+  ovT1=setTimeout(()=>setRose(ov,to),RM.matches?0:600);
+  ovT2=setTimeout(()=>ov.classList.remove('show'),to>from?3400:4500);
+}
+$('#roseOv').addEventListener('click',()=>$('#roseOv').classList.remove('show'));
+$('#miniRose').addEventListener('click',()=>{const was=FXON;FXON=true;const x=xp();showRose(x,x,x>=50?'Die Rose blüht. Der Fluch ist gebrochen.':`Noch ${fmt(50-x)} Punkte bis der Fluch bricht.`);FXON=was});
+new IntersectionObserver(([e])=>$('#miniRose').classList.toggle('off',e.isIntersecting)).observe($('#rosebox'));
+function fxLabel(){$('#fxbtn').textContent='Rosen-Animation: '+(FXON?'an':'aus')}
+$('#fxbtn').addEventListener('click',()=>{FXON=!FXON;try{localStorage.setItem('nachtrose-fx',FXON?'1':'0')}catch(e){}fxLabel()});
+fxLabel();
 
 /* ---------- events ---------- */
 const Q=$('#quests');
@@ -672,17 +754,18 @@ Q.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b)return;
   const a=b.dataset.act,id=b.dataset.id;
   if(a==='check')return act('check',b.dataset.blk);
+  withFx(()=>{
   if(a==='mc'){
     const it=IT[id],i=Number(b.dataset.i);if(id in S.done)return;
-    if(i===it.ok){S.done[id]=award(id,(S.tries[id]||0)>0?it.xp/2:it.xp);S.fb[id]=[[1,S.rev[QOF[id]]?'Richtig! (Lösung war enthüllt.)':(S.tries[id]?'Richtig, im zweiten Anlauf: halbe Punkte.':'Richtig!')]]}
-    else{S.tries[id]=(S.tries[id]||0)+1;(S.mcbad[id]=S.mcbad[id]||[]).push(i);S.fb[id]=[[0,'Das stimmt nicht. Versuch es noch einmal.']]}
+    if(i===it.ok){S.done[id]=award(id,(S.tries[id]||0)>0?it.xp/2:it.xp);S.fb[id]=[[1,S.rev[QOF[id]]?'Richtig! (Lösung war enthüllt.)':(S.tries[id]?'Richtig, im zweiten Anlauf: halbe Punkte.':'Richtig! '+pick(OKL))]]}
+    else{S.tries[id]=(S.tries[id]||0)+1;(S.mcbad[id]=S.mcbad[id]||[]).push(i);lastBad.push(`[data-act=mc][data-id="${id}"][data-i="${i}"]`);S.fb[id]=[[0,'Das stimmt nicht. '+pick(BADL)]]}
   }
   if(a==='show')S.shown[id]=true;
   if(a==='self'){const it=IT[id];S.done[id]=award(id,it.xp*Number(b.dataset.f))}
   if(a==='pts')checkPts();
   if(a==='undo'){S.pts.pop()}
   if(a==='line')checkLine();
-  save();render();
+  },id||(a==='pts'?'q7pts':a==='line'?'q7line':''));
 });
 Q.addEventListener('toggle',e=>{
   const d=e.target;if(!d.dataset||!d.dataset.k)return;
@@ -692,7 +775,7 @@ Q.addEventListener('toggle',e=>{
   save();
 },true);
 function act(kind,blk,focusId){
-  checkBlk(blk);save();render();
+  withFx(()=>checkBlk(blk),blk);
   const f=focusId&&document.getElementById(focusId);
   if(f&&!f.disabled)f.focus();
   else{const nx=document.querySelector(`[data-blk="${blk}"]:not(:disabled)`);if(nx)nx.focus()}
